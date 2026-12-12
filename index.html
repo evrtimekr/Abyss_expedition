@@ -626,14 +626,15 @@
 
     function getRoleBadgeHtml(role) {
       const map = {
-        '수호자': { icon: '🛡️', cls: 'border border-sky-500/40 bg-sky-950/60 text-sky-300' },
-        '전사':   { icon: '⚔️', cls: 'border border-rose-500/40 bg-rose-950/60 text-rose-300' },
-        '궁수':   { icon: '🏹', cls: 'border border-emerald-500/40 bg-emerald-950/60 text-emerald-300' },
-        '마법사': { icon: '🔮', cls: 'border border-purple-500/40 bg-purple-950/60 text-purple-300' },
-        '사제':   { icon: '✨', cls: 'border border-amber-500/40 bg-amber-950/60 text-amber-300' }
-      };
-      const meta = map[role] || { icon: '⚜️', cls: 'border border-slate-600 bg-slate-800 text-slate-200' };
-      return `<span class="role-badge-pill ${meta.cls}">${meta.icon} ${role || '모험가'}</span>`;
+       '수호자': { icon: '🛡️', cls: 'border border-sky-500/40 bg-sky-950/60 text-sky-300' },
+    '전사':   { icon: '⚔️', cls: 'border border-rose-500/40 bg-rose-950/60 text-rose-300' },
+    '암살자': { icon: '🗡️', cls: 'border border-violet-500/45 bg-violet-950/65 text-violet-300' },
+    '궁수':   { icon: '🏹', cls: 'border border-emerald-500/40 bg-emerald-950/60 text-emerald-300' },
+    '마법사': { icon: '🔮', cls: 'border border-purple-500/40 bg-purple-950/60 text-purple-300' },
+    '사제':   { icon: '✨', cls: 'border border-amber-500/40 bg-amber-950/60 text-amber-300' }
+  };
+  const meta = map[role] || { icon: '⚜️', cls: 'border border-slate-600 bg-slate-800 text-slate-200' };
+  return `<span class="role-badge-pill ${meta.cls}">${meta.icon} ${role || '모험가'}</span>`;
     }
 
     /*************************************************************************
