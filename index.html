@@ -1352,6 +1352,13 @@
       merged.version = 3;
       if (!merged.cmdSkills || typeof merged.cmdSkills !== 'object') merged.cmdSkills = {};
       if (!merged.roster || typeof merged.roster !== 'object') merged.roster = base.roster;
+      if (merged.erinaClaimed && !merged.roster['h_erina']) {
+  merged.roster['h_erina'] = createHeroInstance('h_erina');
+}
+if (!Array.isArray(merged.skillbooks)) merged.skillbooks = [];
+merged.skillbooks = merged.skillbooks
+  .map(sb => (typeof sb === 'string' ? sb : (sb && sb.id ? sb.id : null)))
+  .filter(id => id && SKILLBOOK_POOL.some(x => x.id === id));
 
       // 모든 보유 영웅 데이터 정규화 (★6 상한 제한 + 기질 배열 보호 + HSP 트리 호환)
       Object.keys(merged.roster).forEach(hid => {
