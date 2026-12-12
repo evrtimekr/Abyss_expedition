@@ -122,6 +122,33 @@
     .vfx-slash { animation: slashSweep 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     .vfx-dmg-pop { animation: floatUpFade 0.95s ease-out forwards; }
     .crit-flash-overlay { animation: screenCritFlash 0.35s ease-out forwards; }
+
+    /* 리뉴얼 다크 판타지 UI 레이어 & 전술 카드 스타일 */
+    .crest-badge {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22) 0%, rgba(127, 29, 29, 0.25) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow: inset 0 1px 0 rgba(254, 243, 199, 0.16), 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+    .nav-pill-active {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.18) 0%, rgba(245, 158, 11, 0.04) 100%);
+      border-color: #fbbf24 !important;
+      color: #fde68a !important;
+      box-shadow: inset 0 -2px 0 #fbbf24;
+    }
+    .stat-pill {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(9, 13, 22, 0.95) 100%);
+      border: 1px solid rgba(71, 85, 105, 0.45);
+    }
+    .role-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
@@ -129,60 +156,60 @@
   <div id="critFlashLayer" class="pointer-events-none fixed inset-0 z-50 bg-amber-400/20 opacity-0 hidden"></div>
 
   <!-- 최상단 지휘부 헤더 -->
-  <header class="sticky top-0 z-30 border-b border-amber-500/30 bg-[#080a10]/95 shadow-[0_6px_24px_rgba(0,0,0,0.75)] backdrop-blur-md">
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-3 sm:px-6">
+  <header class="sticky top-0 z-30 border-b border-amber-500/35 bg-[#07090f]/95 shadow-[0_8px_28px_rgba(0,0,0,0.82)] backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-3 py-3 sm:px-6">
       <!-- 좌측 타이틀 & 지휘관 Lv -->
       <div class="flex items-center gap-3">
-        <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-amber-500/40 bg-gradient-to-br from-amber-500/20 to-rose-900/30 text-amber-300 shadow-inner">
+        <div class="crest-badge flex h-10 w-10 items-center justify-center rounded-xl text-lg text-amber-300">
           ⚔️
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="font-cinzel text-sm font-bold tracking-wider text-amber-200 sm:text-base">ABYSS EXPEDITION</h1>
-            <span class="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">EP.1 아란크리드 성전 v0.2</span>
+            <h1 class="font-cinzel text-sm font-extrabold tracking-wider text-amber-200 sm:text-base">ABYSS EXPEDITION</h1>
+            <span class="rounded-md border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">EP.1 아란크리드 성전</span>
           </div>
-          <div class="mt-0.5 flex items-center gap-2 text-[11px] text-slate-400">
-            <span id="hudCmdLv" class="font-bold text-amber-300">지휘관 Lv.1</span>
-            <div class="h-1.5 w-20 overflow-hidden rounded-full bg-slate-800 sm:w-28">
-              <div id="hudCmdExpBar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-300" style="width: 0%"></div>
+          <div class="mt-1 flex items-center gap-2 text-[11px] text-slate-400">
+            <span id="hudCmdLv" class="font-extrabold text-amber-300">🎖️ 지휘관 Lv.1</span>
+            <div class="h-1.5 w-20 overflow-hidden rounded-full bg-slate-800/90 ring-1 ring-slate-700/70 sm:w-28">
+              <div id="hudCmdExpBar" class="h-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-200 transition-all duration-300" style="width: 0%"></div>
             </div>
-            <span id="hudCloudBadge" class="hidden sm:inline-flex items-center gap-1 rounded border border-slate-700 bg-slate-800/80 px-1.5 py-0.5 text-[10px] text-slate-300">로컬 저장</span>
+            <span id="hudCloudBadge" class="hidden sm:inline-flex items-center gap-1 rounded-md border border-slate-700/80 bg-slate-900/90 px-1.5 py-0.5 text-[10px] font-medium text-slate-300">💾 로컬 저장</span>
           </div>
         </div>
       </div>
 
       <!-- 우측 핵심 재화 & 사운드/계정 버튼 -->
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <div class="flex items-center gap-1.5 rounded-lg border border-sky-500/30 bg-sky-950/30 px-2.5 py-1 text-xs">
-          <span class="text-sky-300">💎 소환석</span>
-          <span id="hudGems" class="font-bold text-white">1,200</span>
+        <div class="flex items-center gap-1.5 rounded-xl border border-sky-500/35 bg-gradient-to-b from-sky-950/50 to-slate-950/80 px-2.5 py-1.5 text-xs shadow-inner">
+          <span class="font-semibold text-sky-300">💎 소환석</span>
+          <span id="hudGems" class="font-extrabold text-white">1,200</span>
         </div>
-        <div class="flex items-center gap-1.5 rounded-lg border border-purple-500/30 bg-purple-950/30 px-2.5 py-1 text-xs">
-          <span class="text-purple-300">🔮 파편</span>
-          <span id="hudShards" class="font-bold text-white">500</span>
+        <div class="flex items-center gap-1.5 rounded-xl border border-purple-500/35 bg-gradient-to-b from-purple-950/50 to-slate-950/80 px-2.5 py-1.5 text-xs shadow-inner">
+          <span class="font-semibold text-purple-300">🔮 파편</span>
+          <span id="hudShards" class="font-extrabold text-white">500</span>
         </div>
-        <div class="flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-950/30 px-2.5 py-1 text-xs">
-          <span class="text-amber-300">📜 비전석</span>
-          <span id="hudRunestones" class="font-bold text-white">3</span>
+        <div class="flex items-center gap-1.5 rounded-xl border border-amber-500/35 bg-gradient-to-b from-amber-950/50 to-slate-950/80 px-2.5 py-1.5 text-xs shadow-inner">
+          <span class="font-semibold text-amber-300">📜 비전석</span>
+          <span id="hudRunestones" class="font-extrabold text-white">3</span>
         </div>
 
-        <button data-action="toggle-audio" id="btnAudioToggle" class="rounded-lg border border-slate-700 bg-slate-800/90 px-2.5 py-1.5 text-xs font-semibold text-amber-200 hover:border-amber-500/50 transition">
+        <button data-action="toggle-audio" id="btnAudioToggle" class="rounded-xl border border-slate-700/90 bg-slate-900/90 px-2.5 py-1.5 text-xs font-bold text-amber-200 hover:border-amber-500/50 transition">
           🔇 사운드 OFF
         </button>
-        <button data-action="open-auth-modal" id="btnAccountHeader" class="rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-500/25 transition">
+        <button data-action="open-auth-modal" id="btnAccountHeader" class="rounded-xl border border-amber-500/45 bg-amber-500/15 px-2.5 py-1.5 text-xs font-bold text-amber-200 hover:bg-amber-500/25 transition">
           ☁️ 계정·저장
         </button>
       </div>
     </div>
 
     <!-- 전술 내비게이션 탭 -->
-    <nav class="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto border-t border-slate-800/70 px-3 sm:px-6">
-      <button data-tab="expedition" class="nav-tab border-b-2 border-amber-400 px-4 py-3 text-xs font-bold text-amber-300 whitespace-nowrap transition sm:text-sm">⚔️ 출정 · 전투</button>
-      <button data-tab="scout" class="nav-tab border-b-2 border-transparent px-3.5 py-2.5 text-xs font-semibold text-slate-400 hover:text-slate-200 whitespace-nowrap transition sm:text-sm">📯 영웅 스카웃</button>
-      <button data-tab="roster" class="nav-tab border-b-2 border-transparent px-3.5 py-2.5 text-xs font-semibold text-slate-400 hover:text-slate-200 whitespace-nowrap transition sm:text-sm">🛡️ 원정대 · 육성</button>
-      <button data-tab="commandtree" class="nav-tab border-b-2 border-transparent px-3.5 py-2.5 text-xs font-semibold text-slate-400 hover:text-slate-200 whitespace-nowrap transition sm:text-sm">🧭 지휘관 전술트리</button>
-      <button data-tab="armory" class="nav-tab border-b-2 border-transparent px-3.5 py-2.5 text-xs font-semibold text-slate-400 hover:text-slate-200 whitespace-nowrap transition sm:text-sm">⚒️ 성당 공방 · 무기고</button>
-      <button data-tab="codex" class="nav-tab border-b-2 border-transparent px-3.5 py-2.5 text-xs font-semibold text-slate-400 hover:text-slate-200 whitespace-nowrap transition sm:text-sm">📖 앨범 · 도감 · 설정</button>
+    <nav class="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto border-t border-slate-800/80 bg-slate-950/40 px-3 sm:px-6">
+      <button data-tab="expedition" class="nav-tab nav-pill-active border-b-2 border-amber-400 px-4 py-3 text-xs font-extrabold text-amber-200 whitespace-nowrap transition sm:text-sm">⚔️ 출정 · 전투</button>
+      <button data-tab="scout" class="nav-tab border-b-2 border-transparent px-3.5 py-3 text-xs font-semibold text-slate-400 hover:bg-slate-900/50 hover:text-slate-200 whitespace-nowrap transition sm:text-sm">📯 영웅 스카웃</button>
+      <button data-tab="roster" class="nav-tab border-b-2 border-transparent px-3.5 py-3 text-xs font-semibold text-slate-400 hover:bg-slate-900/50 hover:text-slate-200 whitespace-nowrap transition sm:text-sm">🛡️ 원정대 · 육성</button>
+      <button data-tab="commandtree" class="nav-tab border-b-2 border-transparent px-3.5 py-3 text-xs font-semibold text-slate-400 hover:bg-slate-900/50 hover:text-slate-200 whitespace-nowrap transition sm:text-sm">🧭 지휘관 전술트리</button>
+      <button data-tab="armory" class="nav-tab border-b-2 border-transparent px-3.5 py-3 text-xs font-semibold text-slate-400 hover:bg-slate-900/50 hover:text-slate-200 whitespace-nowrap transition sm:text-sm">⚒️ 성당 공방 · 무기고</button>
+      <button data-tab="codex" class="nav-tab border-b-2 border-transparent px-3.5 py-3 text-xs font-semibold text-slate-400 hover:bg-slate-900/50 hover:text-slate-200 whitespace-nowrap transition sm:text-sm">📖 앨범 · 도감 · 설정</button>
     </nav>
   </header>
 
@@ -597,6 +624,18 @@
     const ALL_HEROES_MAP = {};
     [...HERO_POOL, ERINA_HERO].forEach(h => { ALL_HEROES_MAP[h.id] = h; });
 
+    function getRoleBadgeHtml(role) {
+      const map = {
+        '수호자': { icon: '🛡️', cls: 'border border-sky-500/40 bg-sky-950/60 text-sky-300' },
+        '전사':   { icon: '⚔️', cls: 'border border-rose-500/40 bg-rose-950/60 text-rose-300' },
+        '궁수':   { icon: '🏹', cls: 'border border-emerald-500/40 bg-emerald-950/60 text-emerald-300' },
+        '마법사': { icon: '🔮', cls: 'border border-purple-500/40 bg-purple-950/60 text-purple-300' },
+        '사제':   { icon: '✨', cls: 'border border-amber-500/40 bg-amber-950/60 text-amber-300' }
+      };
+      const meta = map[role] || { icon: '⚜️', cls: 'border border-slate-600 bg-slate-800 text-slate-200' };
+      return `<span class="role-badge-pill ${meta.cls}">${meta.icon} ${role || '모험가'}</span>`;
+    }
+
     /*************************************************************************
      * 3. 등급제 기질(Quirk) 풀 & 능력치 상한 캡 시스템
      *************************************************************************/
@@ -978,11 +1017,102 @@
       }
     };
 
-    const HERO_AWAKENING_PASSIVES = [
-      { id: 'awk_vanguard', name: '선봉의 결의', desc: '매 층 첫 번째 행동 시 소모 SP -1 감소 (최소 0)' },
-      { id: 'awk_laststand', name: '사선의 투혼', desc: '체력이 45% 이하일 때 공격력 +25% · 행동 속도 +3 상시 발동' },
-      { id: 'awk_resonance', name: '성광의 공명', desc: '아군이 스킬(SP 1 이상) 사용 시 자신의 ATB 게이지 +14% 연동 충전' }
-    ];
+    const HERO_AWAKENING_MAP = {
+      h_born: [
+        { id: 'awk_born_1', name: '불침번의 성채', desc: '방어/수호 스킬 사용 시 아군 전체 1턴 피해 15% 경감 부여' },
+        { id: 'awk_born_2', name: '보복의 철벽', desc: '피격 시 방어력의 50% 반격 피해 및 방패 강타 실드 파쇄 +1' },
+        { id: 'awk_born_3', name: '도발하는 거석', desc: '1~2열 배치 시 매 턴 체력 6% 재생 및 적 전열 ATB -8%' }
+      ],
+      h_baldric: [
+        { id: 'awk_baldric_1', name: '철갑 진형', desc: '진형 결속 사용 시 아군 전체 방어↑ +1턴 및 출혈 1중첩 정화' },
+        { id: 'awk_baldric_2', name: '파쇄 돌격창', desc: '파쇄 방패돌진 적중 시 실드 +1칸 파괴 및 자신 ATB +20%' },
+        { id: 'awk_baldric_3', name: '전열 분쇄파', desc: '성전 방어선 선포 시 방어약화 대상 최종 피해 +25%' }
+      ],
+      h_drake: [
+        { id: 'awk_drake_1', name: '수호자의 구원', desc: '수호자의 서약 발동 중 가장 위급한 아군 피해 30% 경감' },
+        { id: 'awk_drake_2', name: '심판의 연쇄', desc: '표식 부여 적 타격 시 아군 전체 ATB +12% 연동 충전' },
+        { id: 'awk_drake_3', name: '천광의 성역', desc: '천상의 성광 파동 시 아군 전체 출혈·방어약화 1개 정화' }
+      ],
+      h_garend: [
+        { id: 'awk_garend_1', name: '무쇠 관통창', desc: '갑옷 꿰뚫기 방어 무시 +20% 및 치명타 피해 +20%' },
+        { id: 'awk_garend_2', name: '연속 맹습', desc: '연속 쇄도 사용 후 방어약화 대상 타격 시 45% 확률 쿨다운 -1턴' },
+        { id: 'awk_garend_3', name: '용창 돌파선', desc: '용창 섬멸돌파 시 전열 실드 +1칸 파괴 및 공격력 +15%(2턴)' }
+      ],
+      h_serina: [
+        { id: 'awk_serina_1', name: '심연의 출혈독', desc: '출혈 부여량 +1중첩 및 출혈 대상 피격 시 출혈 피해 +25%' },
+        { id: 'awk_serina_2', name: '그림자 연쇄', desc: '그림자 표식 시 대상 ATB -10% 추가 후퇴 및 치명피해 +20%(2턴)' },
+        { id: 'awk_serina_3', name: '혈화 대폭발', desc: '혈화 연쇄 폭발로 적 처치 시 쿨다운 -1턴 및 SP +1 획득' }
+      ],
+      h_bella: [
+        { id: 'awk_bella_1', name: '광전사의 갈증', desc: '피의 갈증 흡혈 +20% 및 체력 50% 이하 시 공격력 +22%' },
+        { id: 'awk_bella_2', name: '분쇄의 광기', desc: '분쇄의 일격 실드 +1칸 파괴 및 실드 격파 대상 치명률 +20%' },
+        { id: 'awk_bella_3', name: '선혈의 폭주', desc: '선혈 폭풍난무 시 출혈 +1중첩 추가 및 자신 ATB +18%' }
+      ],
+      h_balthazar: [
+        { id: 'awk_balthazar_1', name: '황혼의 낙인', desc: '심연 낙인 베기 부여 표식·출혈 지속시간 +1턴' },
+        { id: 'awk_balthazar_2', name: '재앙의 공명', desc: '재앙 기폭참 시 기폭한 상태이상 수 × 자신 ATB +10% 충전' },
+        { id: 'awk_balthazar_3', name: '종말의 검격', desc: '황혼의 종말검무 방어 무시 +15% 및 보스/정예 피해 +20%' }
+      ],
+      h_lina: [
+        { id: 'awk_lina_1', name: '백발백중 표식', desc: '사냥감 표식 부여 대상에게 아군이 입히는 피해 +12% 증폭' },
+        { id: 'awk_lina_2', name: '관통 화살 세례', desc: '관통 화살비 적중 시 표식 대상에게 최종 피해 +25%' },
+        { id: 'awk_lina_3', name: '천공 섬광탄', desc: '천공 섬광 저격 치명타 적중 시 자신 ATB +25% 충전' }
+      ],
+      h_taric: [
+        { id: 'awk_taric_1', name: '중량 제압탄', desc: '제압 저지사격 ATB 후퇴 +12% 및 실드 +1칸 추가 파괴' },
+        { id: 'awk_taric_2', name: '파갑 작렬포', desc: '파갑 작렬탄 적중 시 대상 방어약화 지속시간 +1턴' },
+        { id: 'awk_taric_3', name: '심연 일제사격', desc: '심연 파쇄 일제포화 시 적 ATB -10% 및 아군 ATB +8%' }
+      ],
+      h_kael: [
+        { id: 'awk_kael_1', name: '연쇄 낙뢰', desc: '연쇄 번개 적중 시 실드 파쇄 +1칸 및 대상 ATB -10%' },
+        { id: 'awk_kael_2', name: '혹한의 결계', desc: '빙결 감속진 ATB 후퇴 +12% 및 아군 치명률 +8%(2턴)' },
+        { id: 'awk_kael_3', name: '유성 강타', desc: '성광 유성 낙하 시 40% 확률로 스킬 쿨다운 1턴 단축' }
+      ],
+      h_marco: [
+        { id: 'awk_marco_1', name: '전술 자극 강화', desc: '전투 자극제 투여 시 아군 공격↑ +1턴 및 45% 확률 SP +1' },
+        { id: 'awk_marco_2', name: '긴급 소생 처치', desc: '응급 지혈 처치 치유 +25% 및 방어약화·표식 함께 정화' },
+        { id: 'awk_marco_3', name: '총공세 호령', desc: '전선 총공세 지휘 시 아군 전체 ATB +10% 추가 가속' }
+      ],
+      h_elin: [
+        { id: 'awk_elin_1', name: '승전의 선율', desc: '승전의 행진곡 시 아군 전체 치명타 피해 +18%(2턴)' },
+        { id: 'awk_elin_2', name: '안식의 자장가', desc: '치유의 자장가 치유 +25% 및 아군 전체 ATB +12% 충전' },
+        { id: 'awk_elin_3', name: '천상 합창', desc: '천상의 교향곡 소모 SP -1 감소 및 아군 공격↑ +1턴' }
+      ],
+      h_lazar: [
+        { id: 'awk_lazar_1', name: '중력 붕괴', desc: '중력 결계 ATB 후퇴 +12% 및 적 전체 방어약화(1턴) 부여' },
+        { id: 'awk_lazar_2', name: '심연의 각인', desc: '약화 낙인 각인 시 대상 상태이상 1개당 최종 피해 +12%' },
+        { id: 'awk_lazar_3', name: '차원 봉쇄', desc: '심연 차원 봉인 시 적 ATB -15% 추가 및 실드 +1칸 파괴' }
+      ],
+      h_sera: [
+        { id: 'awk_sera_1', name: '구원의 성광', desc: '구원의 손길 치유 +30% 및 치유 대상 1턴 피해 15% 경감' },
+        { id: 'awk_sera_2', name: '성역의 정화', desc: '성역의 축복 시 아군 전체 모든 약화 효과 일괄 정화' },
+        { id: 'awk_sera_3', name: '기적의 여운', desc: '대성당 기적의 찬가 시 아군 전체 ATB +20% 충전' }
+      ],
+      h_nina: [
+        { id: 'awk_nina_1', name: '신비한 영약', desc: '생명의 영약 치유 +25% 및 대상 최대 체력 10% 추가 회복' },
+        { id: 'awk_nina_2', name: '순례의 향로', desc: '수호의 약초 향로 시 방어↑ +1턴 및 매 턴 재생 +6(2턴)' },
+        { id: 'awk_nina_3', name: '세계수의 축복', desc: '세계수 이슬 세례 소모 SP -1 감소 및 아군 약화 1개 정화' }
+      ],
+      h_isolde: [
+        { id: 'awk_isolde_1', name: '대사제의 기도', desc: '대사제의 은총 치유 +25% 및 치유 대상 ATB +15% 충전' },
+        { id: 'awk_isolde_2', name: '심판의 성광', desc: '성광 심판 폭격 피해 +25% 및 적 전체 실드 +1칸 파쇄' },
+        { id: 'awk_isolde_3', name: '천상 성역 개방', desc: '천상 성역 강림 시 아군 전체 공격↑·방어↑ 1턴 부여' }
+      ],
+      h_erina: [
+        { id: 'awk_erina_1', name: '성검의 절대수호', desc: '용사의 결의 시 아군 전체 최대 체력 12% 보호막 부여' },
+        { id: 'awk_erina_2', name: '성광의 심판', desc: '성광 십자참 시 실드 +1칸 파쇄 및 적 약화/표식 유지' },
+        { id: 'awk_erina_3', name: '엑스칼리온의 권능', desc: '천상 성검 강림 소모 SP -1 감소 및 적 전체 ATB -15%' }
+      ]
+    };
+
+    function getHeroAwakenings(heroId) {
+      return HERO_AWAKENING_MAP[heroId] || HERO_AWAKENING_MAP.h_born;
+    }
+
+    function findAwakeningDef(heroId, awkId) {
+      if (!awkId) return null;
+      return getHeroAwakenings(heroId).find(a => a.id === awkId) || null;
+    }
 
     /*************************************************************************
      * 6. 게임 상태(State) 초기화 & 기존 유저 세이브 호환 마이그레이션
@@ -1063,7 +1193,7 @@
         if (!Array.isArray(h.pendingQuirks)) h.pendingQuirks = [];
         if (!Array.isArray(h.skillLevels) || h.skillLevels.length < 4) h.skillLevels = [1, 1, 1, 1];
         if (!h.hspNodes || typeof h.hspNodes !== 'object') h.hspNodes = {};
-        if (typeof h.awakeningId !== 'string') h.awakeningId = null;
+        if (typeof h.awakeningId !== 'string' || !findAwakeningDef(hid, h.awakeningId)) h.awakeningId = null;
         if (!h.equip || typeof h.equip !== 'object') {
           h.equip = { weapon: null, armor: null, pants: null, gloves: null, boots: null, amulet: null, ring1: null, ring2: null };
         }
@@ -1698,11 +1828,10 @@
           skillLevels: inst.skillLevels,
           hspNodes: inst.hspNodes || {},
           awakeningId: inst.awakeningId || null,
-          firstTurnSpDiscount: inst.awakeningId === 'awk_vanguard',
           skills: tpl.skills,
           atb: Math.min(95, 15 + st.initAtb),
           cds: [0, 0, 0, 0],
-          buffs: { guard: 0, atkUp: 0, defUp: 0 },
+          buffs: { guard: 0, atkUp: 0, defUp: 0, dmgRed15: 0, critUp: 0, critDmgUp: 0, hotRegen: 0 },
           debuffs: { bleed: 0, defBreak: 0, mark: 0 },
           cheatDeathUsed: false,
           cmdReviveUsed: false,
@@ -1887,6 +2016,24 @@
       if (ally.buffs.guard > 0) ally.buffs.guard--;
       if (ally.buffs.atkUp > 0) ally.buffs.atkUp--;
       if (ally.buffs.defUp > 0) ally.buffs.defUp--;
+      if (ally.buffs.dmgRed15 > 0) ally.buffs.dmgRed15--;
+      if (ally.buffs.critUp > 0) ally.buffs.critUp--;
+      if (ally.buffs.critDmgUp > 0) ally.buffs.critDmgUp--;
+      if (ally.buffs.hotRegen > 0) {
+        ally.buffs.hotRegen--;
+        if (ally.hp > 0 && ally.hp < ally.maxHp) {
+          ally.hp = Math.min(ally.maxHp, ally.hp + 6);
+        }
+      }
+      // 보른 3각성 [도발하는 거석]: 전열(1~2열) 배치 시 매 턴 체력 6% 재생 및 적 전열 ATB -8%
+      if (ally.awakeningId === 'awk_born_3' && ally.row <= 2 && ally.hp > 0) {
+        ally.hp = Math.min(ally.maxHp, ally.hp + Math.round(ally.maxHp * 0.06));
+        if (state.combat) {
+          state.combat.enemies.filter(e => e.hp > 0).slice(0, 2).forEach(e => {
+            e.atb = Math.max(0, e.atb - 8);
+          });
+        }
+      }
       // 성녀 아그네스 반지 & 지휘관 수호학 긴급 지혈 자동 정화
       const cmdCleanseChance = ((state.cmdSkills || {}).grd_4 || 0) * 15;
       if (ally.hasAgnesRing || (cmdCleanseChance > 0 && Math.random() * 100 < cmdCleanseChance)) {
@@ -2013,7 +2160,12 @@
         showToast(`재사용 대기 중 (${ally.cds[skillIdx]}턴 남음)`, 'error');
         return;
       }
-      const effectiveSpCost = (sk.sp > 0 && ally.firstTurnSpDiscount) ? Math.max(0, sk.sp - 1) : sk.sp;
+      const awk = ally.awakeningId;
+      let spDiscount = 0;
+      if (skillIdx === 3 && (awk === 'awk_elin_3' || awk === 'awk_nina_3' || awk === 'awk_erina_3')) {
+        spDiscount = 1;
+      }
+      const effectiveSpCost = sk.sp > 0 ? Math.max(0, sk.sp - spDiscount) : 0;
       if (c.sp < effectiveSpCost) {
         showToast('전술 SP가 부족합니다. 기본기로 SP를 확보하세요!', 'error');
         return;
@@ -2025,34 +2177,27 @@
         return;
       }
 
-      // SP 소모/획득 (선봉의 결의 각성 패시브 반영)
+      // SP 소모/획득
       if (sk.sp === 0) c.sp = Math.min(c.maxSp, c.sp + 1);
       else c.sp -= effectiveSpCost;
-      if (ally.firstTurnSpDiscount) ally.firstTurnSpDiscount = false;
 
-      // 성광의 공명 각성 패시브 (아군 스킬 시전 시 연동 ATB 충전)
-      if (sk.sp >= 1) {
-        c.allies.forEach(other => {
-          if (other.uid !== ally.uid && other.hp > 0 && other.awakeningId === 'awk_resonance') {
-            other.atb = Math.min(100, other.atb + 14);
-          }
-        });
-      }
-
-      // 쿨다운 설정 (세트/성물/옵션 단축 확률 체크 + 스킬 5레벨 개조 효과)
+      // 쿨다운 설정 (세트/성물/옵션 단축 확률 체크 + 스킬 5레벨 개조 효과 + 각성)
       const skLv = ally.skillLevels[skillIdx] || 1;
       let cdVal = sk.cd;
       if (skLv >= 5 && cdVal > 1) cdVal -= 1; // 5레벨 궁극 개조: 쿨다운 1턴 영구 단축
       if (cdVal > 0 && ally.cdReduceChance > 0 && Math.random() * 100 < ally.cdReduceChance) {
         cdVal = Math.max(0, cdVal - 1);
       }
+      if (awk === 'awk_kael_3' && skillIdx === 3 && cdVal > 0 && Math.random() < 0.40) {
+        cdVal = Math.max(0, cdVal - 1);
+      }
       ally.cds[skillIdx] = cdVal;
 
       const skLvMult = 1 + (skLv - 1) * 0.09;
       let atkPower = ally.atk * (ally.buffs.atkUp > 0 ? 1.22 : 1.0);
-      // 사선의 투혼 각성 패시브 (체력 45% 이하 시 공격력 +25%)
-      if (ally.awakeningId === 'awk_laststand' && ally.hp / ally.maxHp <= 0.45) {
-        atkPower *= 1.25;
+      // 벨라 1각성 [광전사의 갈증]: 체력 50% 이하 시 공격력 +22%
+      if (awk === 'awk_bella_1' && ally.hp / ally.maxHp <= 0.5) {
+        atkPower *= 1.22;
       }
       // 고행 수도사 4세트 저체력 폭딜
       if (ally.activeSets.some(s => s.id === 'set_ascetic' && s.tierActive === 4) && ally.hp / ally.maxHp <= 0.5) {
@@ -2072,22 +2217,62 @@
 
       // 치유/버프 처리
       if (sk.type.startsWith('heal')) {
-        const healMult = (1 + ally.healPct / 100) * skLvMult;
+        let awkHealBonus = 1.0;
+        if (awk === 'awk_marco_2' && skillIdx === 2) awkHealBonus = 1.25;
+        if (awk === 'awk_elin_2' && skillIdx === 2) awkHealBonus = 1.25;
+        if (awk === 'awk_sera_1' && skillIdx === 1) awkHealBonus = 1.30;
+        if (awk === 'awk_nina_1' && skillIdx === 1) awkHealBonus = 1.25;
+        if (awk === 'awk_isolde_1' && skillIdx === 1) awkHealBonus = 1.25;
+
+        const healMult = (1 + ally.healPct / 100) * skLvMult * awkHealBonus;
         const targets = sk.type === 'heal_all'
           ? c.allies.filter(a => a.hp > 0)
           : [c.allies.filter(a => a.hp > 0).sort((a, b) => (a.hp / a.maxHp) - (b.hp / b.maxHp))[0]];
 
         targets.forEach(t => {
           if (!t) return;
-          const amt = Math.round(atkPower * sk.mult * healMult);
+          let amt = Math.round(atkPower * sk.mult * healMult);
+          if (awk === 'awk_nina_1' && skillIdx === 1) {
+            amt += Math.round(t.maxHp * 0.10);
+          }
           t.hp = Math.min(t.maxHp, t.hp + amt);
           t.debuffs.bleed = 0;
+          if (awk === 'awk_marco_2' && skillIdx === 2) {
+            t.debuffs.defBreak = 0;
+            t.debuffs.mark = 0;
+          }
+          if (awk === 'awk_sera_2' && skillIdx === 2) {
+            t.debuffs.defBreak = 0;
+            t.debuffs.mark = 0;
+          }
+          if (awk === 'awk_nina_3' && skillIdx === 3) {
+            if (t.debuffs.defBreak > 0) t.debuffs.defBreak = 0;
+            else if (t.debuffs.mark > 0) t.debuffs.mark = 0;
+          }
+          if (awk === 'awk_sera_1' && skillIdx === 1) {
+            t.buffs.dmgRed15 = Math.max(t.buffs.dmgRed15 || 0, 1);
+          }
+          if (awk === 'awk_isolde_1' && skillIdx === 1) {
+            t.atb = Math.min(100, t.atb + 15);
+          }
+          if (awk === 'awk_isolde_3' && skillIdx === 3) {
+            t.buffs.atkUp = Math.max(t.buffs.atkUp, 1);
+            t.buffs.defUp = Math.max(t.buffs.defUp, 1);
+          }
           ally.healDone += amt;
           if (ally.activeSets.some(s => s.id === 'set_pilgrim' && s.tierActive === 4)) {
             t.buffs.guard = Math.max(t.buffs.guard, 1);
           }
           triggerVfxOnCard(t.uid, `+${amt} 치유`, 'text-emerald-300', false, false);
         });
+
+        if (awk === 'awk_elin_2' && skillIdx === 2) {
+          c.allies.forEach(a => { if (a.hp > 0) a.atb = Math.min(100, a.atb + 12); });
+        }
+        if (awk === 'awk_sera_3' && skillIdx === 3) {
+          c.allies.forEach(a => { if (a.hp > 0) a.atb = Math.min(100, a.atb + 20); });
+        }
+
         // 성광 순례자 4세트 SP 페이백
         if (ally.activeSets.some(s => s.id === 'set_pilgrim' && s.tierActive === 4) && Math.random() < 0.4) {
           c.sp = Math.min(c.maxSp, c.sp + 1);
@@ -2097,20 +2282,45 @@
         if (sk.type === 'buff_guard') {
           ally.buffs.guard = 2;
         } else if (sk.type === 'buff_all_def') {
-          c.allies.forEach(a => { if (a.hp > 0) { a.buffs.defUp = 2; a.debuffs.bleed = 0; } });
-        } else if (sk.type === 'buff_atk') {
-          c.allies.forEach(a => { if (a.hp > 0) { a.buffs.atkUp = 2; a.atb = Math.min(100, a.atb + 12); } });
-        } else if (sk.type === 'buff_all_super') {
+          const extraDefTurn = ((awk === 'awk_baldric_1' && skillIdx === 1) || (awk === 'awk_nina_2' && skillIdx === 2)) ? 1 : 0;
           c.allies.forEach(a => {
             if (a.hp > 0) {
-              a.buffs.atkUp = 2;
+              a.buffs.defUp = 2 + extraDefTurn;
+              a.debuffs.bleed = 0;
+              if (awk === 'awk_nina_2' && skillIdx === 2) a.buffs.hotRegen = 2;
+            }
+          });
+        } else if (sk.type === 'buff_atk') {
+          const extraAtkTurn = (awk === 'awk_marco_1' && skillIdx === 1) ? 1 : 0;
+          c.allies.forEach(a => {
+            if (a.hp > 0) {
+              a.buffs.atkUp = 2 + extraAtkTurn;
+              a.atb = Math.min(100, a.atb + 12);
+              if (awk === 'awk_elin_1' && skillIdx === 1) a.buffs.critDmgUp = 2;
+            }
+          });
+          if (awk === 'awk_marco_1' && skillIdx === 1 && Math.random() < 0.45) {
+            c.sp = Math.min(c.maxSp, c.sp + 1);
+          }
+        } else if (sk.type === 'buff_all_super') {
+          const extraSuperTurn = (awk === 'awk_elin_3' && skillIdx === 3) ? 1 : 0;
+          c.allies.forEach(a => {
+            if (a.hp > 0) {
+              a.buffs.atkUp = 2 + extraSuperTurn;
               a.buffs.defUp = 2;
               a.debuffs.bleed = 0;
               a.debuffs.defBreak = 0;
-              a.atb = Math.min(100, a.atb + 20);
+              a.atb = Math.min(100, a.atb + 20 + (awk === 'awk_marco_3' && skillIdx === 3 ? 10 : 0));
+              if (awk === 'awk_erina_1' && skillIdx === 1) {
+                a.champShield = (a.champShield || 0) + Math.round(a.maxHp * 0.12);
+              }
             }
           });
           if (ally.isChampion) ally.buffs.guard = 2;
+        }
+        // 보른 1각성 [불침번의 성채]: 방어/수호 스킬 시 아군 전체 1턴 피해 15% 경감
+        if (awk === 'awk_born_1' && (skillIdx === 1 || skillIdx === 3)) {
+          c.allies.forEach(a => { if (a.hp > 0) a.buffs.dmgRed15 = Math.max(a.buffs.dmgRed15 || 0, 1); });
         }
         triggerVfxOnCard(ally.uid, `${sk.name}!`, 'text-sky-300', false, false);
         c.logs.unshift(`🛡️ [${ally.name}] ${sk.name} 발동!`);
@@ -2126,26 +2336,58 @@
         }
 
         let anyCrit = false;
+        let hitMarkEnemy = false;
+        let totalDetonatedStacks = 0;
+
         targets.forEach(en => {
-          const isCrit = Math.random() * 100 < ally.crit;
+          const hadMark = en.debuffs.mark > 0;
+          const hadDefBreak = en.debuffs.defBreak > 0;
+          const hadBleed = en.debuffs.bleed > 0;
+          if (hadMark) hitMarkEnemy = true;
+
+          let effCrit = ally.crit + ((ally.buffs.critUp || 0) > 0 ? 8 : 0);
+          if (awk === 'awk_bella_2' && skillIdx === 2 && en.shield === 0) effCrit += 20;
+          const isCrit = Math.random() * 100 < effCrit;
           if (isCrit) anyCrit = true;
 
-          const effDef = Math.max(0, en.def * (en.debuffs.defBreak > 0 ? 0.65 : 1) * (1 - (sk.pierce || 0) - (ally.pierce / 100)));
+          const extraPierce = ((awk === 'awk_garend_1' && skillIdx === 1) || (awk === 'awk_balthazar_3' && skillIdx === 3)) ? 0.15 : 0;
+          const effDef = Math.max(0, en.def * (hadDefBreak ? 0.65 : 1) * (1 - (sk.pierce || 0) - extraPierce - (ally.pierce / 100)));
           let rawDmg = Math.max(8, atkPower * sk.mult * skLvMult - effDef * 0.55);
 
           if (en.brokenTurns > 0) rawDmg *= 1.35;
-          if (en.debuffs.mark > 0) rawDmg *= 1.25;
+          if (hadMark) {
+            rawDmg *= 1.25;
+            // 리나 1각성 [백발백중 표식]: 아군 전체가 표식 대상에게 입히는 피해 +12%
+            if (c.allies.some(a => a.hp > 0 && a.awakeningId === 'awk_lina_1')) {
+              rawDmg *= 1.12;
+            }
+          }
+          if (awk === 'awk_baldric_3' && skillIdx === 3 && hadDefBreak) rawDmg *= 1.25;
+          if (awk === 'awk_lina_2' && skillIdx === 2 && hadMark) rawDmg *= 1.25;
+          if (awk === 'awk_isolde_2' && skillIdx === 2) rawDmg *= 1.25;
+          if (awk === 'awk_lazar_2' && skillIdx === 2) {
+            const stCount = en.debuffs.bleed + en.debuffs.defBreak + en.debuffs.mark;
+            if (stCount > 0) rawDmg *= (1 + 0.12 * stCount);
+          }
+
           const cmdDebuffBonus = ((state.cmdSkills || {}).tac_4 || 0) * 0.05;
-          if ((ally.skillbookId === 'sb_detonate' || cmdDebuffBonus > 0) && (en.debuffs.bleed > 0 || en.debuffs.defBreak > 0 || en.debuffs.mark > 0)) {
+          if ((ally.skillbookId === 'sb_detonate' || cmdDebuffBonus > 0) && (hadBleed || hadDefBreak || hadMark)) {
             rawDmg *= (1 + (ally.skillbookId === 'sb_detonate' ? 0.14 : 0) + cmdDebuffBonus);
           }
-          if ((en.isBoss || en.isElite) && ally.bossDmgPct > 0) rawDmg *= (1 + ally.bossDmgPct / 100);
+          if (en.isBoss || en.isElite) {
+            let bPct = ally.bossDmgPct + (awk === 'awk_balthazar_3' && skillIdx === 3 ? 20 : 0);
+            if (bPct > 0) rawDmg *= (1 + bPct / 100);
+          }
           if (sk.type === 'detonate') {
             const stacks = en.debuffs.bleed + en.debuffs.defBreak + en.debuffs.mark;
+            totalDetonatedStacks += stacks;
             rawDmg += stacks * Math.round(atkPower * 0.65);
             if (skLv < 3) en.debuffs.bleed = 0; // 3레벨 특화 시 출혈 소모 안 함
           }
-          if (isCrit) rawDmg *= (ally.critDmg / 100);
+          if (isCrit) {
+            const extraCritDmg = ((ally.buffs.critDmgUp || 0) > 0 ? 18 : 0) + (awk === 'awk_garend_1' && skillIdx === 1 ? 20 : 0);
+            rawDmg *= ((ally.critDmg + extraCritDmg) / 100);
+          }
 
           const finalDmg = Math.max(1, Math.round(rawDmg));
           en.hp = Math.max(0, en.hp - finalDmg);
@@ -2156,16 +2398,32 @@
           if (en.hp <= 0 && killAtbGain > 0) {
             ally.atb = Math.min(100, ally.atb + killAtbGain);
           }
+          // 세리나 3각성 [혈화 대폭발]: 적 처치 시 쿨다운 -1턴 및 SP +1
+          if (en.hp <= 0 && awk === 'awk_serina_3' && skillIdx === 3) {
+            ally.cds = ally.cds.map(v => Math.max(0, v - 1));
+            c.sp = Math.min(c.maxSp, c.sp + 1);
+          }
 
-          // 흡혈
-          const totalLifesteal = (sk.lifesteal || 0) + (ally.lifesteal / 100);
+          // 흡혈 (벨라 1각성 반영)
+          const totalLifesteal = (sk.lifesteal || 0) + (ally.lifesteal / 100) + (awk === 'awk_bella_1' && skillIdx === 1 ? 0.20 : 0);
           if (totalLifesteal > 0) {
             const healAmt = Math.round(finalDmg * totalLifesteal);
             ally.hp = Math.min(ally.maxHp, ally.hp + healAmt);
           }
 
-          // 강인도 실드 파쇄 (스킬 3레벨 이상 & 공격기면 +1 추가)
-          const shBreak = (sk.shieldDmg || 0) + ally.bonusShieldBreak + (skLv >= 3 && (sk.shieldDmg || 0) > 0 ? 1 : 0);
+          // 강인도 실드 파쇄
+          let extraShBreak = 0;
+          if (awk === 'awk_born_2' && skillIdx === 0) extraShBreak += 1;
+          if (awk === 'awk_baldric_2' && skillIdx === 2) extraShBreak += 1;
+          if (awk === 'awk_garend_3' && skillIdx === 3) extraShBreak += 1;
+          if (awk === 'awk_bella_2' && skillIdx === 2) extraShBreak += 1;
+          if (awk === 'awk_taric_1' && skillIdx === 1) extraShBreak += 1;
+          if (awk === 'awk_kael_1' && skillIdx === 1) extraShBreak += 1;
+          if (awk === 'awk_lazar_3' && skillIdx === 3) extraShBreak += 1;
+          if (awk === 'awk_isolde_2' && skillIdx === 2) extraShBreak += 1;
+          if (awk === 'awk_erina_2' && skillIdx === 2) extraShBreak += 1;
+
+          const shBreak = (sk.shieldDmg || 0) + ally.bonusShieldBreak + extraShBreak + (skLv >= 3 && (sk.shieldDmg || 0) > 0 ? 1 : 0);
           if (shBreak > 0 && en.shield > 0) {
             en.shield = Math.max(0, en.shield - shBreak);
             if (en.shield === 0) {
@@ -2179,14 +2437,69 @@
             }
           }
 
-          if (sk.bleed) en.debuffs.bleed += sk.bleed;
-          if (sk.breakDef) en.debuffs.defBreak = 2;
-          if (sk.mark) en.debuffs.mark = 2;
+          if (sk.bleed) {
+            const extraBleed = ((awk === 'awk_serina_1' && (skillIdx === 0 || skillIdx === 1)) || (awk === 'awk_bella_3' && skillIdx === 3)) ? 1 : 0;
+            const extraBleedDur = (awk === 'awk_balthazar_1' && skillIdx === 1) ? 1 : 0;
+            en.debuffs.bleed += sk.bleed + extraBleed + extraBleedDur;
+          }
+          if (sk.breakDef || (awk === 'awk_lazar_1' && skillIdx === 1)) {
+            const dur = sk.breakDef ? (2 + (awk === 'awk_taric_2' && skillIdx === 2 ? 1 : 0)) : 1;
+            en.debuffs.defBreak = Math.max(en.debuffs.defBreak, dur);
+          }
+          if (sk.mark) {
+            en.debuffs.mark = Math.max(en.debuffs.mark, 2 + (awk === 'awk_balthazar_1' && skillIdx === 1 ? 1 : 0));
+          }
+          if (awk === 'awk_erina_2' && skillIdx === 2) {
+            if (en.debuffs.defBreak > 0) en.debuffs.defBreak += 1;
+            if (en.debuffs.mark > 0) en.debuffs.mark += 1;
+          }
+
           const branchPush = ally.role === '궁수' ? ((ally.hspNodes.b3 || 0) * 4) : 0;
-          if (sk.atbPush || branchPush > 0) en.atb = Math.max(0, en.atb - (sk.atbPush || 0) - branchPush);
+          let extraPush = 0;
+          if (awk === 'awk_serina_2' && skillIdx === 2) extraPush += 10;
+          if (awk === 'awk_taric_1' && skillIdx === 1) extraPush += 12;
+          if (awk === 'awk_taric_3' && skillIdx === 3) extraPush += 10;
+          if (awk === 'awk_kael_1' && skillIdx === 1) extraPush += 10;
+          if (awk === 'awk_kael_2' && skillIdx === 2) extraPush += 12;
+          if (awk === 'awk_lazar_1' && skillIdx === 1) extraPush += 12;
+          if (awk === 'awk_lazar_3' && skillIdx === 3) extraPush += 15;
+          if (awk === 'awk_erina_3' && skillIdx === 3) extraPush += 15;
+
+          const totalPush = (sk.atbPush || 0) + branchPush + extraPush;
+          if (totalPush > 0) en.atb = Math.max(0, en.atb - totalPush);
 
           triggerVfxOnCard(en.uid, isCrit ? `💥 치명 -${finalDmg}` : `-${finalDmg}`, isCrit ? 'text-amber-300 text-base' : 'text-white', true, isCrit);
         });
+
+        // 공격 후 발동 각성 패시브
+        if (awk === 'awk_baldric_2' && skillIdx === 2) ally.atb = Math.min(100, ally.atb + 20);
+        if (awk === 'awk_drake_2' && hitMarkEnemy) {
+          c.allies.forEach(a => { if (a.hp > 0) a.atb = Math.min(100, a.atb + 12); });
+        }
+        if (awk === 'awk_drake_3' && skillIdx === 3) {
+          c.allies.forEach(a => {
+            if (a.hp > 0) {
+              if (a.debuffs.bleed > 0) a.debuffs.bleed = 0;
+              else if (a.debuffs.defBreak > 0) a.debuffs.defBreak = 0;
+            }
+          });
+        }
+        if (awk === 'awk_garend_2' && skillIdx === 2 && targets.some(t => t.debuffs.defBreak > 0) && Math.random() < 0.45) {
+          ally.cds[2] = Math.max(0, ally.cds[2] - 1);
+        }
+        if (awk === 'awk_garend_3' && skillIdx === 3) ally.buffs.atkUp = Math.max(ally.buffs.atkUp, 2);
+        if (awk === 'awk_serina_2' && skillIdx === 2) ally.buffs.critDmgUp = Math.max(ally.buffs.critDmgUp || 0, 2);
+        if (awk === 'awk_bella_3' && skillIdx === 3) ally.atb = Math.min(100, ally.atb + 18);
+        if (awk === 'awk_balthazar_2' && skillIdx === 2 && totalDetonatedStacks > 0) {
+          ally.atb = Math.min(100, ally.atb + totalDetonatedStacks * 10);
+        }
+        if (awk === 'awk_lina_3' && skillIdx === 3 && anyCrit) ally.atb = Math.min(100, ally.atb + 25);
+        if (awk === 'awk_taric_3' && skillIdx === 3) {
+          c.allies.forEach(a => { if (a.hp > 0) a.atb = Math.min(100, a.atb + 8); });
+        }
+        if (awk === 'awk_kael_2' && skillIdx === 2) {
+          c.allies.forEach(a => { if (a.hp > 0) a.buffs.critUp = Math.max(a.buffs.critUp || 0, 2); });
+        }
 
         if (anyCrit) SoundEngine.playSkillSfx('slash', true);
         c.logs.unshift(`⚔️ [${ally.name}] ${sk.name} 시전!`);
@@ -2210,9 +2523,10 @@
         return;
       }
 
-      // 적 출혈 피해
+      // 적 출혈 피해 (세리나 1각성 [심연의 출혈독] +25% 증폭)
       if (enemy.debuffs.bleed > 0) {
-        const bDmg = Math.max(5, Math.round(enemy.maxHp * 0.045 * enemy.debuffs.bleed));
+        const bleedMult = c.allies.some(a => a.hp > 0 && a.awakeningId === 'awk_serina_1') ? 1.25 : 1.0;
+        const bDmg = Math.max(5, Math.round(enemy.maxHp * 0.045 * enemy.debuffs.bleed * bleedMult));
         enemy.hp = Math.max(0, enemy.hp - bDmg);
         enemy.debuffs.bleed = Math.max(0, enemy.debuffs.bleed - 1);
         triggerVfxOnCard(enemy.uid, `🩸 출혈 -${bDmg}`, 'text-rose-400', false, false);
@@ -2236,9 +2550,14 @@
 
       SoundEngine.playSkillSfx(isAoe ? 'aoe' : 'slash', false);
 
+      const lowestHpAlly = [...aliveAllies].sort((a, b) => (a.hp / a.maxHp) - (b.hp / b.maxHp))[0];
+      const activeDrakeRescue = c.allies.find(a => a.hp > 0 && a.awakeningId === 'awk_drake_1' && a.buffs.guard > 0);
+
       targets.forEach(target => {
         let dmg = Math.max(6, Math.round((enemy.atk * (isAoe ? 0.72 : 1.0)) - target.def * (target.buffs.defUp > 0 ? 0.8 : 0.55)));
         if (target.buffs.guard > 0) dmg = Math.round(dmg * 0.6);
+        if ((target.buffs.dmgRed15 || 0) > 0) dmg = Math.round(dmg * 0.85);
+        if (activeDrakeRescue && lowestHpAlly && target.uid === lowestHpAlly.uid) dmg = Math.round(dmg * 0.70);
         if (target.skillbookId === 'sb_guard' && target.row <= 2) dmg = Math.round(dmg * 0.9);
 
         // 용사 에리나 초기 성검 보호막 흡수
@@ -2250,6 +2569,13 @@
 
         target.hp = Math.max(0, target.hp - dmg);
         triggerVfxOnCard(target.uid, `-${dmg}`, 'text-rose-400', true, false);
+
+        // 보른 2각성 [보복의 철벽]: 피격 시 방어력의 50% 반격
+        if (target.awakeningId === 'awk_born_2' && target.hp > 0 && enemy.hp > 0) {
+          const cntDmg = Math.max(3, Math.round(target.def * 0.50));
+          enemy.hp = Math.max(0, enemy.hp - cntDmg);
+          triggerVfxOnCard(enemy.uid, `🛡️ 반격 -${cntDmg}`, 'text-amber-300', false, false);
+        }
 
         // 아란크리드 여명 성갑 4세트 신성 반사
         if (target.activeSets.some(s => s.id === 'set_dawn' && s.tierActive === 4) && enemy.hp > 0) {
@@ -2396,7 +2722,7 @@
           if (a.hp > 0) {
             a.hp = Math.min(a.maxHp, a.hp + Math.round(a.maxHp * healRatio));
             if (floorShieldRatio > 0) a.champShield += Math.round(a.maxHp * floorShieldRatio);
-            if (a.awakeningId === 'awk_vanguard') a.firstTurnSpDiscount = true;
+
             if ((state.cmdSkills || {}).tac_key) a.atb = Math.min(100, a.atb + 15);
           }
         });
@@ -2823,42 +3149,44 @@
       const container = document.getElementById('tab-scout');
       if (!container) return;
 
-      const candidates = state.scoutCandidates || [];
+      const candidates = (state.scoutCandidates || []).filter(c => c && ALL_HEROES_MAP[c.heroId]);
       // 한 줄 가로 스트립 형태로 가독성 극대화!
       const listHtml = candidates.length === 0
-        ? `<div class="rounded-2xl border border-slate-800 bg-[#111622] p-8 text-center text-sm text-slate-400">상단의 <b>[스카웃 의뢰 발동]</b>을 눌러 합류 가능한 성전 용병 3인을 탐색하세요.</div>`
+        ? `<div class="gothic-panel rounded-2xl p-10 text-center text-sm text-slate-400">상단의 <b class="text-sky-300">[🔍 스카웃 의뢰 발동]</b> 버튼을 눌러 합류 가능한 성전 용병 3인을 탐색하세요.</div>`
         : candidates.map((cand, idx) => {
           const tpl = ALL_HEROES_MAP[cand.heroId];
+          if (!tpl) return '';
           const qDef = ALL_QUIRKS_MAP[cand.quirkId];
           const owned = state.roster[cand.heroId];
           const isMaxStar = owned && owned.star >= 6;
           return `
-            <div class="flex flex-col justify-between gap-3 rounded-xl border border-slate-700/80 bg-[#141a26] px-4 py-3 sm:flex-row sm:items-center">
+            <div class="gothic-card flex flex-col justify-between gap-3 rounded-2xl px-4 py-3.5 sm:flex-row sm:items-center transition">
               <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-                <span class="rounded bg-amber-500/20 px-2 py-0.5 text-xs font-bold text-amber-300">${tpl.role}</span>
-                <span class="text-sm font-extrabold text-white">${tpl.name}</span>
+                ${getRoleBadgeHtml(tpl.role)}
+                <span class="text-base font-extrabold text-white">${tpl.name}</span>
                 <span class="text-xs text-slate-400">${tpl.title}</span>
-                <span class="rounded border border-slate-700 bg-slate-900 px-2 py-0.5 text-[11px] ${qDef?.tier === 'minor' || qDef?.tier === 'severe' || qDef?.tier === 'curse' ? 'text-rose-300' : 'text-emerald-300'}">
-                  기질: ${qDef ? `${qDef.name} (${qDef.desc})` : '없음'}
+                <span class="rounded-lg border border-slate-700/80 bg-slate-950/90 px-2.5 py-1 text-[11px] font-medium ${qDef?.tier === 'minor' || qDef?.tier === 'severe' || qDef?.tier === 'curse' ? 'text-rose-300' : 'text-emerald-300'}">
+                  🧬 ${qDef ? `${qDef.name} (${qDef.desc})` : '기질 없음'}
                 </span>
-                ${owned ? `<span class="text-[11px] font-bold text-sky-300">${isMaxStar ? '★6 최대 각성 (비전석+5 · 파편+150)' : `보유중 ★${owned.star} → ★${owned.star + 1}`}</span>` : '<span class="text-[11px] font-bold text-amber-300">미보유 신규</span>'}
+                ${owned ? `<span class="rounded-md bg-sky-950/60 border border-sky-500/30 px-2 py-0.5 text-[11px] font-bold text-sky-300">${isMaxStar ? '★6 최대 각성 (비전석+5 · 파편+150)' : `보유중 ★${owned.star} → ★${owned.star + 1}`}</span>` : '<span class="rounded-md bg-amber-950/60 border border-amber-500/30 px-2 py-0.5 text-[11px] font-bold text-amber-300">✨ 신규 용병</span>'}
               </div>
-              <button data-hire-scout="${idx}" class="shrink-0 rounded-lg bg-amber-500 px-4 py-2 text-xs font-extrabold text-slate-950 hover:bg-amber-400 transition">
-                🤝 용병 계약 (소환석 150)
+              <button data-hire-scout="${idx}" class="shrink-0 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-md hover:from-amber-400 hover:to-yellow-400 transition">
+                🤝 용병 계약 (💎 150)
               </button>
             </div>
           `;
         }).join('');
 
       container.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/30 bg-[#121723] p-4">
+        <div class="gothic-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5">
           <div>
-            <h2 class="text-lg font-extrabold text-white">📯 아란크리드 전술 스카웃 본부</h2>
-            <p class="text-xs text-slate-400">3명의 지원자 중 원하는 기질을 가진 용병 1명을 선별 영입합니다. (용사 에리나는 앨범 완수 보상으로만 합류)</p>
+            <div class="font-cinzel text-[11px] font-bold tracking-widest text-amber-400">MERCENARY RECRUITMENT</div>
+            <h2 class="mt-0.5 text-lg font-extrabold text-white">📯 아란크리드 전술 스카웃 본부</h2>
+            <p class="mt-0.5 text-xs text-slate-400">3명의 지원자 중 원하는 기질을 가진 용병 1명을 선별 영입합니다. (용사 에리나는 앨범 완수 보상으로만 합류)</p>
           </div>
           <div class="flex gap-2">
-            <button data-action="roll-scout" class="rounded-xl bg-sky-500 px-4 py-2.5 text-xs font-extrabold text-slate-950 hover:bg-sky-400 transition">
-              🔍 스카웃 의뢰 발동 (소환석 100)
+            <button data-action="roll-scout" class="rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-md hover:from-sky-400 hover:to-cyan-300 transition">
+              🔍 스카웃 의뢰 발동 (💎 100)
             </button>
           </div>
         </div>
@@ -2870,39 +3198,58 @@
       const container = document.getElementById('tab-roster');
       if (!container) return;
 
-      const ownedIds = Object.keys(state.roster);
+      const ownedIds = Object.keys(state.roster).filter(hid => ALL_HEROES_MAP[hid] && state.roster[hid]);
       const cardsHtml = ownedIds.map(hid => {
         const tpl = ALL_HEROES_MAP[hid];
         const inst = state.roster[hid];
         const st = computeHeroStats(hid);
+        if (!tpl || !inst || !st) return '';
         const inParty = state.party.includes(hid);
+        const availHsp = getHeroAvailableHsp(inst);
+        const sbObj = inst.skillbookId ? SKILLBOOK_POOL.find(x => x.id === inst.skillbookId) : null;
         return `
-          <div data-open-hero="${hid}" class="cursor-pointer rounded-2xl border ${tpl.isChampion ? 'border-amber-400/70 bg-gradient-to-br from-amber-950/30 to-[#141a26]' : 'border-slate-800 bg-[#141a26] hover:border-amber-500/50'} p-3.5 transition">
+          <div data-open-hero="${hid}" class="gothic-card cursor-pointer rounded-2xl ${tpl.isChampion ? 'border-amber-400/75 bg-gradient-to-br from-amber-950/35 to-[#121723]' : ''} p-4 transition">
             <div class="flex items-center justify-between text-[11px]">
-              <span class="rounded bg-slate-800 px-2 py-0.5 font-bold text-amber-300">${tpl.role}</span>
-              <span class="font-bold text-amber-300">${'★'.repeat(inst.star)}</span>
+              ${getRoleBadgeHtml(tpl.role)}
+              <span class="font-extrabold tracking-tight text-amber-300">${'★'.repeat(inst.star)}</span>
             </div>
-            <div class="mt-1.5 flex items-center justify-between">
-              <span class="text-base font-extrabold text-white">${tpl.name}</span>
-              <span class="text-xs font-bold text-slate-300">Lv.${inst.lv}/30</span>
+            <div class="mt-2 flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="text-base font-extrabold text-white">${tpl.name}</span>
+                ${tpl.isChampion ? '<span class="text-xs">👑</span>' : ''}
+                ${availHsp > 0 ? `<span class="rounded bg-emerald-500/20 border border-emerald-400/40 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-300">+${availHsp} HSP</span>` : ''}
+              </div>
+              <span class="rounded bg-slate-900 px-2 py-0.5 text-xs font-extrabold text-slate-200">Lv.${inst.lv}/30</span>
             </div>
-            <div class="text-[11px] text-slate-400">${tpl.title} ${inParty ? '· <b class="text-emerald-300">출전중</b>' : ''}</div>
-            <div class="mt-2.5 grid grid-cols-3 gap-1 rounded-lg bg-slate-900/80 p-2 text-center text-[11px]">
-              <div><span class="text-slate-400">체력</span><div class="font-bold text-emerald-300">${st.maxHp}</div></div>
-              <div><span class="text-slate-400">공격</span><div class="font-bold text-rose-300">${st.atk}</div></div>
-              <div><span class="text-slate-400">전투력</span><div class="font-bold text-amber-300">${st.power}</div></div>
+            <div class="mt-0.5 flex items-center justify-between text-[11px] text-slate-400">
+              <span>${tpl.title}</span>
+              ${inParty ? '<span class="rounded bg-emerald-950/80 border border-emerald-500/40 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">⚔️ 출전중</span>' : ''}
             </div>
-            ${st.activeSets.length > 0 ? `<div class="mt-2 truncate text-[10px] font-bold text-emerald-300">⚜️ ${st.activeSets.map(s => `${s.name}(${s.tierActive}셋)`).join(', ')}</div>` : ''}
+            <div class="mt-3 grid grid-cols-3 gap-1.5 rounded-xl border border-slate-800/90 bg-slate-950/75 p-2 text-center text-[11px]">
+              <div><span class="text-[10px] text-slate-400">❤️ 체력</span><div class="font-extrabold text-emerald-300">${st.maxHp}</div></div>
+              <div><span class="text-[10px] text-slate-400">⚔️ 공격</span><div class="font-extrabold text-rose-300">${st.atk}</div></div>
+              <div><span class="text-[10px] text-slate-400">⚡ 전투력</span><div class="font-extrabold text-amber-300">${st.power}</div></div>
+            </div>
+            <div class="mt-2 flex flex-wrap items-center gap-1.5 text-[10px]">
+              ${sbObj ? `<span class="truncate rounded border border-purple-500/35 bg-purple-950/40 px-1.5 py-0.5 font-bold text-purple-200">📕 ${sbObj.name.replace('[교본] ', '')}</span>` : ''}
+              ${st.activeSets.length > 0 ? `<span class="truncate rounded border border-emerald-500/35 bg-emerald-950/40 px-1.5 py-0.5 font-bold text-emerald-300">⚜️ ${st.activeSets.map(s => `${s.name}(${s.tierActive}셋)`).join(', ')}</span>` : ''}
+            </div>
           </div>
         `;
       }).join('');
 
       container.innerHTML = `
-        <div>
-          <h2 class="text-lg font-extrabold text-white">🛡️ 원정대 로스터 · 기질 · 장비 · 초월 육성</h2>
-          <p class="text-xs text-slate-400">영웅 카드를 클릭하면 기질(5슬롯) 관리, 8부위 장비 장착, 전술 교본 각인, 에리나 성좌 초월을 진행할 수 있습니다.</p>
+        <div class="gothic-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5">
+          <div>
+            <div class="font-cinzel text-[11px] font-bold tracking-widest text-amber-400">EXPEDITION ROSTER & GROWTH</div>
+            <h2 class="mt-0.5 text-lg font-extrabold text-white">🛡️ 원정대 로스터 · 기질 · 장비 · 스킬트리</h2>
+            <p class="mt-0.5 text-xs text-slate-400">영웅 카드를 클릭하면 기질(5슬롯) 관리, 8부위 장비·전술 교본 장착, 개인 스킬트리(HSP) 투자를 진행할 수 있습니다.</p>
+          </div>
+          <div class="rounded-xl border border-slate-700/80 bg-slate-950/80 px-3.5 py-2 text-xs text-slate-300">
+            보유 영웅: <b class="text-amber-300">${ownedIds.length}명</b> · 보유 전술 교본: <b class="text-purple-300">${(state.skillbooks || []).length}권</b>
+          </div>
         </div>
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">${cardsHtml}</div>
+        <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">${cardsHtml}</div>
       `;
     }
 
@@ -3226,7 +3573,8 @@
         `;
 
         const awkUnlocked = inst.lv >= 20;
-        const awkHtml = HERO_AWAKENING_PASSIVES.map(ap => {
+        const heroAwakenings = getHeroAwakenings(heroId);
+        const awkHtml = heroAwakenings.map(ap => {
           const active = inst.awakeningId === ap.id;
           return `
             <button data-select-hero-awk="${heroId}:${ap.id}" ${!awkUnlocked ? 'disabled' : ''} class="rounded-xl border p-2.5 text-left transition ${active ? 'border-amber-400 bg-amber-500/20' : 'border-slate-800 bg-slate-900/80 hover:border-slate-600'} disabled:opacity-45">
@@ -3340,6 +3688,28 @@
               <div class="space-y-1.5">${quirksHtml}</div>
             </div>
 
+            <!-- 전술 교본 각인 슬롯 -->
+            <div>
+              <div class="mb-1.5 flex items-center justify-between text-xs">
+                <span class="font-bold text-purple-200">📕 전술 교본 각인 (보유 교본: ${(state.skillbooks || []).length}권)</span>
+                <span class="text-[11px] text-slate-400">던전 5층·10층 보스 처치 시 획득</span>
+              </div>
+              ${(() => {
+                const curSb = inst.skillbookId ? SKILLBOOK_POOL.find(x => x.id === inst.skillbookId) : null;
+                return `
+                  <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border ${curSb ? 'border-purple-400/50 bg-purple-950/25' : 'border-slate-800 bg-slate-900/50'} px-3.5 py-2.5 text-xs">
+                    <div>
+                      <div class="font-extrabold ${curSb ? 'text-purple-200' : 'text-slate-500'}">${curSb ? curSb.name : '미각인 (전술 교본 슬롯 비어 있음)'}</div>
+                      <div class="text-[11px] text-slate-400">${curSb ? curSb.desc : '보유한 전술 교본을 선택해 전투 패시브 효과를 부여합니다.'}</div>
+                    </div>
+                    <button data-pick-skillbook="${heroId}" class="shrink-0 rounded-lg border border-purple-500/45 bg-purple-500/20 px-3 py-1.5 text-[11px] font-bold text-purple-200 hover:bg-purple-500/30 transition">
+                      ${curSb ? '교본 교체/해제' : '교본 장착'}
+                    </button>
+                  </div>
+                `;
+              })()}
+            </div>
+
             <!-- 8부위 장비 -->
             <div>
               <div class="mb-1.5 text-xs font-bold text-amber-200">⚔️ 8부위 장비 세팅</div>
@@ -3354,10 +3724,10 @@
           <div class="flex items-start justify-between border-b border-slate-800 pb-3">
             <div>
               <div class="flex items-center gap-2">
-                <span class="rounded bg-amber-500/20 px-2 py-0.5 text-xs font-bold text-amber-300">${tpl.role}</span>
+                ${getRoleBadgeHtml(tpl.role)}
                 <span class="text-sm font-extrabold text-amber-300">${'★'.repeat(inst.star)}</span>
               </div>
-              <h2 class="mt-1 text-xl font-extrabold text-white">${tpl.name} <span class="text-sm font-normal text-slate-400">· ${tpl.title} (Lv.${inst.lv}/30)</span></h2>
+              <h2 class="mt-1.5 text-xl font-extrabold text-white">${tpl.name} <span class="text-sm font-normal text-slate-400">· ${tpl.title} (Lv.${inst.lv}/30)</span></h2>
             </div>
             <button data-action="close-modal" class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-300">✕</button>
           </div>
@@ -3525,10 +3895,11 @@
           const choices = Object.keys(state.roster).map(hid => {
             const tpl = ALL_HEROES_MAP[hid];
             const inst = state.roster[hid];
+            if (!tpl || !inst) return '';
             return `
               <button data-assign-party="${slotIdx}:${hid}" class="flex items-center justify-between rounded-xl border border-slate-700 bg-slate-900 p-2.5 text-left text-xs hover:border-amber-400">
-                <span><b>${tpl.name}</b> (${tpl.role} · Lv.${inst.lv} ★${inst.star})</span>
-                <span class="text-amber-300">배치</span>
+                <span class="flex items-center gap-1.5">${getRoleBadgeHtml(tpl.role)} <b>${tpl.name}</b> <span class="text-slate-400">Lv.${inst.lv} ★${inst.star}</span></span>
+                <span class="font-bold text-amber-300">배치</span>
               </button>
             `;
           }).join('');
@@ -3581,6 +3952,72 @@
           updateHud();
           openHeroDetailModal(hid);
           showToast('🧹 부정 기질이 정화되었습니다.', 'success');
+          return;
+        }
+
+        const pickSb = target.closest('[data-pick-skillbook]');
+        if (pickSb) {
+          const hid = pickSb.getAttribute('data-pick-skillbook');
+          const inst = state.roster[hid];
+          if (!inst) return;
+          const curSb = inst.skillbookId ? SKILLBOOK_POOL.find(x => x.id === inst.skillbookId) : null;
+          const ownedBooks = state.skillbooks || [];
+          const listHtml = ownedBooks.map((sbId, idx) => {
+            const sb = SKILLBOOK_POOL.find(x => x.id === sbId);
+            if (!sb) return '';
+            return `
+              <button data-apply-skillbook="${hid}:${idx}" class="flex w-full items-center justify-between rounded-xl border border-purple-500/35 bg-slate-900 p-3 text-left text-xs hover:border-purple-400">
+                <div>
+                  <div class="font-extrabold text-purple-200">${sb.name}</div>
+                  <div class="text-[11px] text-slate-400">${sb.desc}</div>
+                </div>
+                <span class="shrink-0 font-bold text-emerald-300">각인</span>
+              </button>
+            `;
+          }).join('');
+          openModal(`
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                <h3 class="text-base font-extrabold text-white">📕 전술 교본 선택</h3>
+                <button data-open-hero="${hid}" class="text-xs font-bold text-amber-300">← 뒤로</button>
+              </div>
+              ${curSb ? `<button data-unequip-skillbook="${hid}" class="w-full rounded-xl border border-rose-500/40 bg-rose-950/35 py-2 text-xs font-bold text-rose-200">현재 교본 회수 (${curSb.name})</button>` : ''}
+              <div class="space-y-2">${listHtml || '<div class="rounded-xl border border-slate-800 bg-slate-900/50 p-4 text-center text-xs text-slate-400">보유 중인 미장착 전술 교본이 없습니다.</div>'}</div>
+            </div>
+          `);
+          return;
+        }
+
+        const applySb = target.closest('[data-apply-skillbook]');
+        if (applySb) {
+          const [hid, idxStr] = applySb.getAttribute('data-apply-skillbook').split(':');
+          const inst = state.roster[hid];
+          const idx = Number(idxStr);
+          if (!inst || !Array.isArray(state.skillbooks) || !state.skillbooks[idx]) return;
+          const [pickedId] = state.skillbooks.splice(idx, 1);
+          if (inst.skillbookId) state.skillbooks.unshift(inst.skillbookId);
+          inst.skillbookId = pickedId;
+          SoundEngine.playUiClick();
+          saveGame(true);
+          renderRosterTab();
+          openHeroDetailModal(hid);
+          showToast('📕 전술 교본이 영웅에게 각인되었습니다!', 'success');
+          return;
+        }
+
+        const unequipSb = target.closest('[data-unequip-skillbook]');
+        if (unequipSb) {
+          const hid = unequipSb.getAttribute('data-unequip-skillbook');
+          const inst = state.roster[hid];
+          if (inst && inst.skillbookId) {
+            if (!Array.isArray(state.skillbooks)) state.skillbooks = [];
+            state.skillbooks.unshift(inst.skillbookId);
+            inst.skillbookId = null;
+            SoundEngine.playUiClick();
+            saveGame(true);
+            renderRosterTab();
+          }
+          openHeroDetailModal(hid);
           return;
         }
 
