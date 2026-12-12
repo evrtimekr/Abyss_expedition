@@ -3172,8 +3172,12 @@ if (c.floor >= (c.maxFloors || 100)) {
         c.floorBanner = {
           floor: c.floor,
           summary: rewardParts.join(' · ')
-        if (c.floor >= (c.maxFloors || 100)) { ... return; }
-      };
+      if (c.floor >= (c.maxFloors || 100)) {
+          stopCombatLoop();
+          SoundEngine.setMode('lobby');
+          openExpeditionSummaryModal(true, false);
+          return;
+        }
         showToast(`🏆 ${c.floor}층 돌파! ${rewardParts.slice(0, 3).join(' · ')}`, 'success');
         // 다음 층 진행 (아군 체력 회복 + 지휘관 수호학 보너스 + 선봉의 결의 리셋)
         const healRatio = 0.15 + ((state.cmdSkills || {}).grd_3 || 0) * 0.06;
