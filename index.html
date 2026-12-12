@@ -1997,6 +1997,53 @@ merged.skillbooks = merged.skillbooks
         quirkCaps: { cappedAtkPct, cappedHpPct, cappedDefPct, cappedSpd, cappedCrit },
         power
       };
+      // 1) 직업·전투력 맞춤 자동 장착
+function scoreEquipmentForRole(item, role) {
+  const { scaledBase, scaledAffixes } = getEnhancedEquipmentStats(item);
+  const w = {
+    '수호자': { hp: 0.7, def: 3.4, dmgRed: 4.5, statusRes: 2.0, bonusShieldBreak: 18, atk: 1.2, spd: 3.5 },
+    '전사':   { atk: 3.2, hp: 0.55, def: 2.2, lifesteal: 4.0, crit: 2.5, critDmg: 1.5, pierce: 2.8, spd: 4.5 },
+    '암살자': { atk: 3.6, crit: 3.5, critDmg: 2.2, pierce: 3.5, spd: 6.5, haste: 3.0, statusAcc: 2.5 },
+    '궁수':   { atk: 3.6, crit: 3.4, critDmg: 2.1, pierce: 3.4, spd: 5.5, bossDmgPct: 3.0, haste: 2.5 },
+    '마법사': { spd: 6.5, haste: 3.8, statusAcc: 3.2, cdReduceChance: 3.5, atk: 2.6, hp: 0.45, def: 1.6 },
+    '사제':   { healPct: 4.5, spd: 6.0, haste: 3.5, hp: 0.55, def: 2.0, statusRes: 2.5, regen: 3.0 }
+  }[role] || { atk: 3.0, hp: 0.5, def: 2.0, spd: 5.0 };
+
+  let score = (item.enhance || 0) * 8 + (item.setId ? 14 : 0) + (item.relicId ? 22 : 0);
+  Object.entries(scaledBase).forEach(([k, v]) => { score += (v || 0) * (w[k] || 1.2); });
+  scaledAffixes.forEach(a => {
+    const key = a.key.replace('Pct', '');
+    const mult = a.key.endsWith('Pct') ? 3.2 : 1.0;
+    score += (a.boostedNum || 0) * (w[a.key] || w[key] || 1.5) * mult;
+  });
+  return score;
+}
+
+function autoEquipBestForHero(heroId) {
+  const tpl = ALL_HEROES_MAP[heroId];
+  const inst = state.roster[heroId];
+  if (!tpl || !inst) return;
+  let changed = 0;
+  EQUIP_SLOTS.forEach(s => {
+    const cur = inst.equip[s.key];
+    const curScore = cur ? scoreEquipmentForRole(cur, tpl.role) : -1;
+    const candidates = state.inventory
+      .filter(it => it.slot === s.key && !it.locked)
+      .map(it => ({ it, sc: scoreEquipmentForRole(it, tpl.role) }))
+      .sort((a, b) => b.sc - a.sc);
+    if (candidates.length > 0 && candidates[0].sc > curScore) {
+      const best = candidates[0].it;
+      state.inventory = state.inventory.filter(x => x.uid !== best.uid);
+      if (cur) state.inventory.unshift(cur);
+      inst.equip[s.key] = best;
+      changed++;
+    }
+  });
+  saveGame(true);
+  renderAll();
+  if (state.selectedHeroId === heroId) openHeroDetailModal(heroId);
+  showToast(changed > 0 ? `⚡ [${tpl.name}] ${tpl.role} 맞춤 장비 ${changed}부위 자동 장착!` : '이미 최적 장비가 장착되어 있습니다.', changed > 0 ? 'success' : 'info');
+}
     }
 
     /*************************************************************************
@@ -3166,10 +3213,10 @@ if (c.floor >= (c.maxFloors || 100)) {
       state.gems += finalGems;
       state.shards += finalShards;
       state.runestones += finalRunes;
-      if (isVictory) {
-        c.loot.items.forEach(it => state.inventory.unshift(it));
-        c.loot.skillbooks.forEach(sb => state.skillbooks.push(sb));
-      }
+     if (isVictory) {
+  c.loot.items.forEach(it => state.inventory.unshift(it));
+  c.loot.skillbooks.forEach(sb => state.skillbooks.push(typeof sb === 'string' ? sb : sb.id));
+}
 
       // MVP 및 딜/치유 미터기 계산
       const sortedByDmg = [...c.allies].sort((a, b) => b.dmgDealt - a.dmgDealt);
