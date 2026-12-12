@@ -540,15 +540,15 @@
         ]
       },
       {
-        id: 'h_marco', name: '마르코', title: '전선 의무병', role: '마법사', prefRows: [2, 3],
-        base: { hp: 128, atk: 19, def: 12, spd: 14, crit: 8, critDmg: 150 },
-        growth: { hp: 11.0, atk: 1.8, def: 1.05, spd: 0.22 },
-        skills: [
-          { name: '전술 단검 견제', sp: 0, cd: 0, type: 'single', target: 'front', mult: 1.05, shieldDmg: 1, sfx: 'slash', desc: '기본 견제 타격 및 SP +1 확보' },
-          { name: '전투 자극제 투여', sp: 1, cd: 2, type: 'buff_atk', target: 'allies', mult: 0, sfx: 'buff', desc: '아군 전체 공격력 상승 및 ATB +12% 가속' },
-          { name: '응급 지혈 처치', sp: 1, cd: 2, type: 'heal_single', target: 'allies', mult: 1.45, sfx: 'heal', desc: '가장 위급한 아군 1명 치유 및 출혈 정화' },
-          { name: '전선 총공세 지휘', sp: 2, cd: 3, type: 'buff_all_super', target: 'allies', mult: 0, sfx: 'buff', desc: '아군 전체 공·방 증폭 및 ATB +20% 돌격 지휘' }
-        ]
+       id: 'h_marco', name: '마르코', title: '전선 단죄 처형자', role: '암살자', prefRows: [1, 2],
+  base: { hp: 126, atk: 26, def: 11, spd: 15, crit: 15, critDmg: 170 },
+  growth: { hp: 10.6, atk: 2.5, def: 0.95, spd: 0.25 },
+  skills: [
+    { name: '해부학적 급소 찌르기', sp: 0, cd: 0, type: 'single', target: 'front', mult: 1.15, pierce: 0.2, shieldDmg: 1, sfx: 'slash', desc: '방어 20% 무시 타격, 치명 시 자신 ATB +12% 및 SP +1' },
+    { name: '신경 마비 독침', sp: 1, cd: 2, type: 'single', target: 'any', mult: 1.48, breakDef: true, atbPush: 22, sfx: 'slash', desc: '전·후열 무관 암습, 방어 약화 및 대상 ATB -22% 지연' },
+    { name: '혈관 파열 일격', sp: 1, cd: 2, type: 'single', target: 'front', mult: 1.68, lifesteal: 0.3, shieldDmg: 2, sfx: 'slash', desc: '피해의 30% 생명력 흡수 및 실드 2칸 파괴' },
+    { name: '단죄의 연속 처형', sp: 2, cd: 3, type: 'single', target: 'any', mult: 2.1, pierce: 0.45, sfx: 'aoe', desc: '방어 45% 관통 초고화력 처형 (처치 시 자신 ATB +45%)' }
+  ]
       },
       {
         id: 'h_elin', name: '엘린', title: '전장 음유시인', role: '마법사', prefRows: [3, 4],
@@ -562,15 +562,15 @@
         ]
       },
       {
-        id: 'h_lazar', name: '라자르', title: '심연 봉인술사', role: '마법사', prefRows: [3, 4],
-        base: { hp: 118, atk: 22, def: 10, spd: 15, crit: 11, critDmg: 160 },
-        growth: { hp: 10.0, atk: 2.1, def: 0.9, spd: 0.24 },
-        skills: [
-          { name: '봉인 파동', sp: 0, cd: 0, type: 'single', target: 'any', mult: 1.08, shieldDmg: 1, sfx: 'slash', desc: '실드 1칸 파쇄 및 SP +1 획득' },
-          { name: '중력 결계', sp: 1, cd: 2, type: 'aoe', target: 'all_enemies', mult: 1.15, atbPush: 25, sfx: 'aoe', desc: '적 전체 ATB 게이지를 -25% 대폭 후퇴시킴' },
-          { name: '약화 낙인 각인', sp: 1, cd: 2, type: 'single', target: 'any', mult: 1.35, breakDef: true, mark: true, sfx: 'slash', desc: '방어 약화와 표식을 동시에 부여' },
-          { name: '심연 차원 봉인', sp: 2, cd: 3, type: 'aoe', target: 'all_enemies', mult: 1.55, shieldDmg: 2, atbPush: 25, sfx: 'aoe', desc: '적 전체 실드 2칸 파괴 및 행동 턴 봉쇄' }
-        ]
+        id: 'h_lazar', name: '라자르', title: '심연 차원 암살자', role: '암살자', prefRows: [1, 2],
+  base: { hp: 122, atk: 25, def: 10, spd: 16, crit: 14, critDmg: 168 },
+  growth: { hp: 10.3, atk: 2.45, def: 0.9, spd: 0.27 },
+  skills: [
+    { name: '차원 단검 베기', sp: 0, cd: 0, type: 'single', target: 'any', mult: 1.12, shieldDmg: 1, atbPush: 10, sfx: 'slash', desc: '전·후열 무관 암습, 실드 1칸 파쇄 및 ATB -10%, SP +1' },
+    { name: '중력 봉인 결계', sp: 1, cd: 2, type: 'aoe', target: 'all_enemies', mult: 1.18, atbPush: 25, sfx: 'aoe', desc: '적 전체 타격 및 ATB 게이지 -25% 대폭 후퇴' },
+    { name: '결계 균열 암습', sp: 1, cd: 2, type: 'single', target: 'any', mult: 1.55, breakDef: true, mark: true, shieldDmg: 2, sfx: 'slash', desc: '실드 2칸 파쇄와 방어 약화·표식 동시 부여' },
+    { name: '심연 차원 처형진', sp: 2, cd: 3, type: 'aoe', target: 'all_enemies', mult: 1.65, pierce: 0.25, shieldDmg: 2, atbPush: 25, sfx: 'aoe', desc: '방어 25% 관통, 적 전체 실드 2칸 파괴 및 행동 봉쇄' }
+  ]
       },
       {
         id: 'h_sera', name: '세라', title: '성광 수녀', role: '사제', prefRows: [3, 4],
