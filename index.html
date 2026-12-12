@@ -1151,7 +1151,7 @@
     { id: 'b2', name: '장갑 절단', maxLv: 4, desc: '방어 관통 +5% / Lv' },
     { id: 'b3', name: '기민한 보법', maxLv: 3, desc: '행동 속도 +1 / Lv' }
   ]}
-}
+},
       '궁수': {
         branchA: { name: 'A. 정밀 저격수', nodes: [
           { id: 'a1', name: '매의 눈', maxLv: 4, desc: '치명타 확률 +3% · 공격력 +4% / Lv' },
@@ -1242,10 +1242,10 @@
         { id: 'awk_kael_3', name: '유성 강타', desc: '성광 유성 낙하 시 40% 확률로 스킬 쿨다운 1턴 단축' }
       ],
       h_marco: [
-        { id: 'awk_marco_1', name: '전술 자극 강화', desc: '전투 자극제 투여 시 아군 공격↑ +1턴 및 45% 확률 SP +1' },
-        { id: 'awk_marco_2', name: '긴급 소생 처치', desc: '응급 지혈 처치 치유 +25% 및 방어약화·표식 함께 정화' },
-        { id: 'awk_marco_3', name: '총공세 호령', desc: '전선 총공세 지휘 시 아군 전체 ATB +10% 추가 가속' }
-      ],
+       { id: 'awk_marco_1', name: '급소 연쇄', desc: '해부학적 급소 찌르기·신경 마비 독침 치명타 시 자신 ATB +15% 추가 충전' },
+  { id: 'awk_marco_2', name: '약점 해부', desc: '혈관 파열 일격 피해 +25% 및 방어약화 대상 치명타 확률 +20%' },
+  { id: 'awk_marco_3', name: '무자비한 처형인', desc: '단죄의 연속 처형 소모 SP -1 감소 및 보스·정예 대상 피해 +22%' }
+],
       h_elin: [
         { id: 'awk_elin_1', name: '승전의 선율', desc: '승전의 행진곡 시 아군 전체 치명타 피해 +18%(2턴)' },
         { id: 'awk_elin_2', name: '안식의 자장가', desc: '치유의 자장가 치유 +25% 및 아군 전체 ATB +12% 충전' },
@@ -3027,7 +3027,19 @@
     function checkFloorClearOrWipe() {
       const c = state.combat;
       if (!c) return;
-
+if (c.floor > (state.clearedFloors[c.dungeonId] || 0)) {
+  state.clearedFloors[c.dungeonId] = Math.min(c.maxFloors || 100, c.floor);
+}
+if (c.floor >= (c.maxFloors || 100)) {
+  c.floor = c.maxFloors || 100;
+  state.autoBattle = false;
+  stopCombatLoop();
+  SoundEngine.setMode('lobby');
+  showToast(`👑 ${c.dungeonName} ${c.maxFloors || 100}층 최종 정복 완료!`, 'success');
+  openExpeditionSummaryModal(true, false);
+  return;
+}
+      
       const aliveAllies = c.allies.filter(a => a.hp > 0);
       if (aliveAllies.length === 0) {
         stopCombatLoop();
@@ -3106,7 +3118,8 @@
         c.floorBanner = {
           floor: c.floor,
           summary: rewardParts.join(' · ')
-        };
+        if (c.floor >= (c.maxFloors || 100)) { ... return; }
+      };
         showToast(`🏆 ${c.floor}층 돌파! ${rewardParts.slice(0, 3).join(' · ')}`, 'success');
         // 다음 층 진행 (아군 체력 회복 + 지휘관 수호학 보너스 + 선봉의 결의 리셋)
         const healRatio = 0.15 + ((state.cmdSkills || {}).grd_3 || 0) * 0.06;
