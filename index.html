@@ -694,7 +694,17 @@
         bonus2: { defPct: 14, hpPct: 10 },
         bonus2Desc: '방어력 +14% · 최대 체력 +10%',
         bonus4: { reflectPct: 0.65, bonusShieldBreak: 1 },
-        bonus4Desc: '피격 시 신성 반사 피해(방어력의 65%) 및 실드 파쇄 +1'
+        bonus4Desc: '피격 시 신성 반사 피해(방어력의 65%) 및 실드 파쇄 +1',
+        choices: [
+          {
+            id: 'dawn_bulwark', name: '여명의 성벽 각인',
+            desc: '피해 경감 +8% · 효과 저항 +14% · 피격 반사 위력 +20%'
+          },
+          {
+            id: 'dawn_judgment', name: '심판의 파쇄 각인',
+            desc: '강인도 파쇄 +1칸 추가 · 실드 격파 적 대상 추가 피해 +18%'
+          }
+        ]
       },
       {
         id: 'set_inquisitor', name: '이단 심문관의 처형복',
@@ -702,7 +712,17 @@
         bonus2: { atkPct: 12, pierce: 10 },
         bonus2Desc: '공격력 +12% · 방어 관통 +10%',
         bonus4: { debuffDmgPct: 22, crit: 12 },
-        bonus4Desc: '약화·출혈·표식 대상 공격 시 최종 피해 +22% · 치명타 +12%'
+        bonus4Desc: '약화·출혈·표식 대상 공격 시 최종 피해 +22% · 치명타 +12%',
+        choices: [
+          {
+            id: 'inq_execution', name: '잔혹한 단죄 각인',
+            desc: '상태이상 적중 +16% · 약화 2종 이상 대상 치명타 피해 +32%'
+          },
+          {
+            id: 'inq_zeal', name: '광신적 추격 각인',
+            desc: '행동 가속 +12% · 약화 대상 타격 시 자신의 ATB +10% 충전'
+          }
+        ]
       },
       {
         id: 'set_pilgrim', name: '성광 순례자의 성의',
@@ -710,7 +730,17 @@
         bonus2: { healPct: 18, defPct: 8 },
         bonus2Desc: '치유 효율 +18% · 방어력 +8%',
         bonus4: { healSpRefund: 0.4 },
-        bonus4Desc: '치유 스킬 사용 시 40% 확률로 전술 SP +1 즉시 페이백'
+        bonus4Desc: '치유 스킬 사용 시 40% 확률로 전술 SP +1 즉시 페이백',
+        choices: [
+          {
+            id: 'pil_sanctuary', name: '성역의 보호막 각인',
+            desc: '치유 효율 +12% · 치유 대상에게 최대 체력 8% 보호막 부여'
+          },
+          {
+            id: 'pil_hymn', name: '순례자의 축복 각인',
+            desc: '행동 가속 +10% · 효과 저항 +15% · SP 페이백 확률 +15%'
+          }
+        ]
       },
       {
         id: 'set_ascetic', name: '고행 수도사의 쇠사슬',
@@ -718,7 +748,17 @@
         bonus2: { lifesteal: 6, hpPct: 12 },
         bonus2Desc: '피해 흡혈 +6% · 최대 체력 +12%',
         bonus4: { lowHpAtkPct: 26, spd: 3 },
-        bonus4Desc: '체력 50% 이하일 때 공격력 +26% · 상시 속도 +3'
+        bonus4Desc: '체력 50% 이하일 때 공격력 +26% · 상시 속도 +3',
+        choices: [
+          {
+            id: 'asc_martyr', name: '고통 감내 각인',
+            desc: '피해 경감 +10% · 피해 흡혈 +5% · 저체력 발동 기준 65%로 완화'
+          },
+          {
+            id: 'asc_frenzy', name: '금욕의 폭발 각인',
+            desc: '치명타 피해 +26% · 체력 65% 이하 시 방어 관통 +14%'
+          }
+        ]
       },
       {
         id: 'set_astrologer', name: '성좌 관측자의 법의',
@@ -726,7 +766,17 @@
         bonus2: { spd: 2, critDmg: 20 },
         bonus2Desc: '행동 속도 +2 · 치명타 피해 +20%',
         bonus4: { extraAtbPush: 12, cdReduceChance: 0.35 },
-        bonus4Desc: '스킬 적중 시 적 ATB -12% 후퇴 · 35% 확률로 쿨다운 1턴 단축'
+        bonus4Desc: '스킬 적중 시 적 ATB -12% 후퇴 · 35% 확률로 쿨다운 1턴 단축',
+        choices: [
+          {
+            id: 'ast_chrono', name: '천체 역행 각인',
+            desc: '행동 가속 +14% · 스킬 적중 시 대상 ATB -8% 추가 후퇴'
+          },
+          {
+            id: 'ast_omen', name: '별빛 예지 각인',
+            desc: '상태이상 적중 +18% · 쿨다운 단축 확률 +15% · 초기 ATB +12%'
+          }
+        ]
       },
       {
         id: 'set_crypt', name: '침묵의 묘지 수호자',
@@ -734,16 +784,28 @@
         bonus2: { bossDmgPct: 15, hpPct: 10 },
         bonus2Desc: '정예·보스 대상 피해 +15% · 체력 +10%',
         bonus4: { cheatDeath: true },
-        bonus4Desc: '전투당 1회 치명타 사망 시 체력 35%로 즉시 성광 부활'
+        bonus4Desc: '전투당 1회 치명타 사망 시 체력 35%로 즉시 성광 부활',
+        choices: [
+          {
+            id: 'cry_eternal', name: '불멸의 묘비 각인',
+            desc: '피해 경감 +9% · 부활 시 체력 55% 회복 및 2턴 보호막 획득'
+          },
+          {
+            id: 'cry_bane', name: '심연 토벌자 각인',
+            desc: '정예·보스 추가 피해 +16% · 방어 관통 +10%'
+          }
+        ]
       }
     ];
     const EP1_SETS_MAP = {};
     EP1_SETS.forEach(s => { EP1_SETS_MAP[s.id] = s; });
 
-    // 에피소드 1 교회 성물 (유니크 유물 8종)
+    // 에피소드 1 교회 성물 (유니크 유물 8종 · 선택형 고유 각인 지원)
     const EP1_RELICS = [
       {
         id: 'rel_valentine', name: '순교자 발렌타인의 성창', slot: 'weapon', tier: 3,
+        fixedBase: { atk: 24, pierce: 12 },
+        rolledBase: { atk: 10 },
         baseStat: { atk: 34, pierce: 15 },
         affixes: [
           { label: '정예·보스 추가 피해', val: '+18%', key: 'bossDmgPct', num: 18 },
@@ -751,10 +813,16 @@
           { label: '치명타 확률', val: '+10%', key: 'crit', num: 10 },
           { label: '행동 속도', val: '+2', key: 'spd', num: 2 }
         ],
-        uniqueEffect: '순교의 돌격: 모든 공격의 강인도 실드 파쇄 +1칸 증가'
+        uniqueEffect: '순교의 돌격: 모든 공격의 강인도 실드 파쇄 +1칸 증가',
+        choices: [
+          { id: 'val_lance', name: '성창 돌파 각인', desc: '실드 격파 시 대상에게 방어약화 2턴 부여 및 자신의 ATB +20%' },
+          { id: 'val_pierce', name: '성광 관통 각인', desc: '방어 관통 +12% · 보스/정예 대상 치명타 피해 +25%' }
+        ]
       },
       {
         id: 'rel_cathedral_shield', name: '대성당의 부서진 성문방패', slot: 'armor', tier: 3,
+        fixedBase: { hp: 95, def: 22 },
+        rolledBase: { hp: 30, def: 8 },
         baseStat: { hp: 125, def: 30 },
         affixes: [
           { label: '최대 체력 증폭', val: '+14%', key: 'hpPct', num: 14 },
@@ -762,10 +830,16 @@
           { label: '턴당 생명력 재생', val: '+12', key: 'regen', num: 12 },
           { label: '초기 ATB 게이지', val: '+15%', key: 'initAtb', num: 15 }
         ],
-        uniqueEffect: '절대 방어선: 매 턴 체력 12 자동 재생 및 초기 ATB +15%'
+        uniqueEffect: '절대 방어선: 매 턴 체력 12 자동 재생 및 초기 ATB +15%',
+        choices: [
+          { id: 'shd_aegis', name: '철벽 성문 각인', desc: '피해 경감 +12% · 전투 시작 시 최대 체력 15% 성광 보호막 획득' },
+          { id: 'shd_bastion', name: '수호 성광 각인', desc: '효과 저항 +20% · 피격 시 공격자의 ATB -10% 저지' }
+        ]
       },
       {
         id: 'rel_choir_staff', name: '은빛 성가대의 공명 지팡이', slot: 'weapon', tier: 3,
+        fixedBase: { atk: 20, healPct: 18 },
+        rolledBase: { atk: 8, healPct: 6 },
         baseStat: { atk: 28, healPct: 24 },
         affixes: [
           { label: '치유 효율 증폭', val: '+24%', key: 'healPct', num: 24 },
@@ -773,10 +847,16 @@
           { label: '쿨다운 단축 확률', val: '+25%', key: 'cdReduceChance', num: 25 },
           { label: '초기 ATB 게이지', val: '+15%', key: 'initAtb', num: 15 }
         ],
-        uniqueEffect: '축복의 이중창: 치유·보조 스킬 시 25% 확률로 쿨다운 즉시 1턴 감소'
+        uniqueEffect: '축복의 이중창: 치유·보조 스킬 시 25% 확률로 쿨다운 즉시 1턴 감소',
+        choices: [
+          { id: 'chr_echo', name: '공명 화음 각인', desc: '행동 가속 +14% · 보조/치유 스킬 사용 시 파티 전원 ATB +8%' },
+          { id: 'chr_grace', name: '성가대 은총 각인', desc: '치유 효율 +18% · 치유 시 대상의 약화 효과 1개 추가 정화' }
+        ]
       },
       {
         id: 'rel_chalice', name: '대주교의 금이 간 성배', slot: 'amulet', tier: 3,
+        fixedBase: { hp: 70, healPct: 14 },
+        rolledBase: { hp: 25, healPct: 6 },
         baseStat: { hp: 95, healPct: 20 },
         affixes: [
           { label: '치유 효율 증폭', val: '+20%', key: 'healPct', num: 20 },
@@ -784,10 +864,16 @@
           { label: '방어력', val: '+14', key: 'def', num: 14 },
           { label: '턴당 생명력 재생', val: '+10', key: 'regen', num: 10 }
         ],
-        uniqueEffect: '넘치는 은총: 파티 치유 위력 대폭 강화 및 매 턴 생명력 재생'
+        uniqueEffect: '넘치는 은총: 파티 치유 위력 대폭 강화 및 매 턴 생명력 재생',
+        choices: [
+          { id: 'chl_overflow', name: '성혈 범람 각인', desc: '턴당 체력 재생 +15 · 피해 경감 +8%' },
+          { id: 'chl_vigor', name: '축성 활력 각인', desc: '치유 효율 +16% · 행동 가속 +10%' }
+        ]
       },
       {
         id: 'rel_agnes', name: '성녀 아그네스의 눈물 반지', slot: 'ring1', tier: 3,
+        fixedBase: { def: 13, hp: 50 },
+        rolledBase: { def: 5, hp: 20 },
         baseStat: { def: 18, hp: 70 },
         affixes: [
           { label: '방어력 증폭', val: '+12%', key: 'defPct', num: 12 },
@@ -795,10 +881,16 @@
           { label: '턴당 생명력 재생', val: '+14', key: 'regen', num: 14 },
           { label: '치유 효율', val: '+12%', key: 'healPct', num: 12 }
         ],
-        uniqueEffect: '정화의 눈물: 매 턴 자신의 약화 효과 1개를 자동 정화'
+        uniqueEffect: '정화의 눈물: 매 턴 자신의 약화 효과 1개를 자동 정화',
+        choices: [
+          { id: 'agn_purity', name: '순결의 눈물 각인', desc: '효과 저항 +24% · 턴 시작 시 정화 발동 시 체력 6% 추가 회복' },
+          { id: 'agn_mercy', name: '자비의 기도 각인', desc: '행동 가속 +12% · 매 턴 가장 체력이 낮은 아군 체력 18 치유' }
+        ]
       },
       {
         id: 'rel_rosary', name: '이단 심문관의 핏빛 묵주', slot: 'ring2', tier: 3,
+        fixedBase: { atk: 16, crit: 10 },
+        rolledBase: { atk: 6, crit: 4 },
         baseStat: { atk: 22, crit: 14 },
         affixes: [
           { label: '치명타 피해', val: '+28%', key: 'critDmg', num: 28 },
@@ -806,10 +898,16 @@
           { label: '피해 흡혈', val: '+6%', key: 'lifesteal', num: 6 },
           { label: '보스 추가 피해', val: '+14%', key: 'bossDmgPct', num: 14 }
         ],
-        uniqueEffect: '죄악의 대가: 치명타 적중 시 자신의 ATB 게이지 +10% 충전'
+        uniqueEffect: '죄악의 대가: 치명타 적중 시 자신의 ATB 게이지 +10% 충전',
+        choices: [
+          { id: 'ros_blood', name: '피의 속죄 각인', desc: '피해 흡혈 +6% · 출혈/표식 적 대상 최종 피해 +16%' },
+          { id: 'ros_crit', name: '단죄의 묵주 각인', desc: '치명타 피해 +24% · 상태이상 적중 +15%' }
+        ]
       },
       {
         id: 'rel_crusader_seal', name: '제1성전사의 맹세 인장', slot: 'ring1', tier: 3,
+        fixedBase: { atk: 18, def: 12 },
+        rolledBase: { atk: 6, def: 4 },
         baseStat: { atk: 24, def: 16 },
         affixes: [
           { label: '공격력 증폭', val: '+12%', key: 'atkPct', num: 12 },
@@ -817,10 +915,16 @@
           { label: '치명타 확률', val: '+9%', key: 'crit', num: 9 },
           { label: '최대 체력', val: '+65', key: 'hp', num: 65 }
         ],
-        uniqueEffect: '용사의 뒤를 잇는 자: 파티에 용사 에리나 편성 시 착용자 공·방·체 +10%'
+        uniqueEffect: '용사의 뒤를 잇는 자: 파티에 용사 에리나 편성 시 착용자 공·방·체 +10%',
+        choices: [
+          { id: 'crs_vanguard', name: '선봉 맹세 각인', desc: '공격력 +10% · 방어력 +10% · 전열(1~2열) 배치 시 피해 경감 +8%' },
+          { id: 'crs_crusade', name: '성전 지휘 각인', desc: '행동 가속 +10% · 치명타 확률 +8% · 정예/보스 피해 +12%' }
+        ]
       },
       {
         id: 'rel_bell', name: '성역 종탑의 청동 종', slot: 'amulet', tier: 3,
+        fixedBase: { spd: 3, atk: 13 },
+        rolledBase: { spd: 1, atk: 5 },
         baseStat: { spd: 4, atk: 18 },
         affixes: [
           { label: '행동 속도', val: '+4', key: 'spd', num: 4 },
@@ -828,22 +932,74 @@
           { label: '쿨다운 단축 확률', val: '+20%', key: 'cdReduceChance', num: 20 },
           { label: '공격력 증폭', val: '+10%', key: 'atkPct', num: 10 }
         ],
-        uniqueEffect: '여명의 종소리: 전투 시작 시 초기 ATB +25%로 선제 행동 확보'
+        uniqueEffect: '여명의 종소리: 전투 시작 시 초기 ATB +25%로 선제 행동 확보',
+        choices: [
+          { id: 'bel_dawn', name: '여명 울림 각인', desc: '행동 가속 +15% · 턴 시작 시 25% 확률로 적 전열 ATB -10% 견제' },
+          { id: 'bel_chime', name: '시간 공명 각인', desc: '쿨다운 단축 확률 +15% · 상태이상 적중 +16%' }
+        ]
       }
     ];
     const EP1_RELICS_MAP = {};
     EP1_RELICS.forEach(r => { EP1_RELICS_MAP[r.id] = r; });
 
-    const BASE_ITEM_NAMES = {
-      weapon: ['성당 장검', '축성 전투철퇴', '미스릴 성창'],
-      armor: ['사슬 성갑', '은빛 판금흉갑', '대성당 수호갑주'],
-      pants: ['성기사 각반', '축복받은 경갑', '심연수호 정강이보호대'],
-      gloves: ['성전사 건틀릿', '비전 직조장갑', '성광 각인완갑'],
-      boots: ['순례자 군화', '질풍 성기사부츠', '천상 행군장화'],
-      amulet: ['기도의 묵주목걸이', '성광 수정펜던트', '대주교의 성휘장'],
-      ring1: ['서약의 은반지', '심판의 금반지', '성좌의 비전링'],
-      ring2: ['수호의 청동반지', '용기의 붉은인장', '영원한 성빛반지']
+    // 베이스 아이템 정의: 고정 기본 스탯(fixed) + 드롭 시 가변 롤 스탯 범위(rollRange)
+    const BASE_ITEM_DEFS = {
+      weapon: [
+        { name: '성당 장검', fixed: { atk: 10, crit: 3 }, rollRange: { atk: [2, 6] } },
+        { name: '축성 전투철퇴', fixed: { atk: 14, pierce: 5 }, rollRange: { atk: [3, 8] } },
+        { name: '미스릴 성창', fixed: { atk: 19, pierce: 8, spd: 1 }, rollRange: { atk: [4, 10] } }
+      ],
+      armor: [
+        { name: '사슬 성갑', fixed: { hp: 30, def: 6 }, rollRange: { hp: [8, 18], def: [1, 4] } },
+        { name: '은빛 판금흉갑', fixed: { hp: 42, def: 9, dmgRed: 3 }, rollRange: { hp: [10, 22], def: [2, 5] } },
+        { name: '대성당 수호갑주', fixed: { hp: 56, def: 13, dmgRed: 5 }, rollRange: { hp: [14, 28], def: [3, 7] } }
+      ],
+      pants: [
+        { name: '성기사 각반', fixed: { hp: 26, def: 5 }, rollRange: { hp: [6, 16], def: [1, 3] } },
+        { name: '축복받은 경갑', fixed: { hp: 36, def: 8, statusRes: 5 }, rollRange: { hp: [9, 20], def: [2, 4] } },
+        { name: '심연수호 정강이보호대', fixed: { hp: 48, def: 11, statusRes: 8 }, rollRange: { hp: [12, 24], def: [3, 6] } }
+      ],
+      gloves: [
+        { name: '성전사 건틀릿', fixed: { def: 4, crit: 3 }, rollRange: { def: [1, 3], atk: [1, 4] } },
+        { name: '비전 직조장갑', fixed: { def: 6, statusAcc: 6, spd: 1 }, rollRange: { def: [2, 4], crit: [1, 4] } },
+        { name: '성광 각인완갑', fixed: { def: 9, statusAcc: 10, spd: 2 }, rollRange: { def: [2, 5], crit: [2, 5] } }
+      ],
+      boots: [
+        { name: '순례자 군화', fixed: { def: 4, spd: 1 }, rollRange: { def: [1, 3], hp: [4, 12] } },
+        { name: '질풍 성기사부츠', fixed: { def: 6, spd: 2, haste: 4 }, rollRange: { def: [2, 4], hp: [6, 16] } },
+        { name: '천상 행군장화', fixed: { def: 9, spd: 3, haste: 7 }, rollRange: { def: [2, 5], hp: [10, 22] } }
+      ],
+      amulet: [
+        { name: '기도의 묵주목걸이', fixed: { hp: 24, statusRes: 5 }, rollRange: { hp: [6, 14], atk: [2, 5] } },
+        { name: '성광 수정펜던트', fixed: { hp: 34, healPct: 8, statusRes: 8 }, rollRange: { hp: [8, 18], atk: [3, 7] } },
+        { name: '대주교의 성휘장', fixed: { hp: 46, healPct: 12, haste: 5 }, rollRange: { hp: [12, 24], atk: [4, 9] } }
+      ],
+      ring1: [
+        { name: '서약의 은반지', fixed: { atk: 5, crit: 3 }, rollRange: { atk: [1, 4], hp: [4, 10] } },
+        { name: '심판의 금반지', fixed: { atk: 8, statusAcc: 7 }, rollRange: { atk: [2, 5], hp: [6, 14] } },
+        { name: '성좌의 비전링', fixed: { atk: 12, statusAcc: 11, critDmg: 10 }, rollRange: { atk: [3, 7], hp: [8, 18] } }
+      ],
+      ring2: [
+        { name: '수호의 청동반지', fixed: { hp: 22, def: 4 }, rollRange: { hp: [5, 12], def: [1, 3] } },
+        { name: '용기의 붉은인장', fixed: { hp: 32, def: 6, dmgRed: 3 }, rollRange: { hp: [8, 16], def: [1, 4] } },
+        { name: '영원한 성빛반지', fixed: { hp: 44, def: 9, dmgRed: 5 }, rollRange: { hp: [10, 22], def: [2, 5] } }
+      ]
     };
+
+    const STAT_LABEL_MAP = {
+      atk: '공격력', hp: '체력', def: '방어력', spd: '속도',
+      crit: '치명타%', critDmg: '치명피해%', pierce: '방어관통%',
+      healPct: '치유효율%', bossDmgPct: '보스피해%', lifesteal: '흡혈%',
+      initAtb: '초기ATB%', regen: '턴재생', cdReduceChance: '쿨감확률%',
+      bonusShieldBreak: '실드파쇄', statusAcc: '상태적중%', statusRes: '효과저항%',
+      haste: '행동가속%', dmgRed: '피해경감%'
+    };
+
+    function formatStatToken(k, v) {
+      const pctKeys = ['crit', 'critDmg', 'pierce', 'healPct', 'bossDmgPct', 'lifesteal', 'initAtb', 'cdReduceChance', 'statusAcc', 'statusRes', 'haste', 'dmgRed'];
+      const label = STAT_LABEL_MAP[k] || k.toUpperCase();
+      return `${label} +${v}${pctKeys.includes(k) ? '%' : ''}`;
+    }
 
     const AFFIX_POOL = [
       { prefix: '예리한', suffix: '관통의', label: '공격력 증폭', key: 'atkPct', min: 5, max: 14, unit: '%' },
@@ -857,7 +1013,11 @@
       { prefix: '파쇄의', suffix: '붕괴의', label: '방어 관통', key: 'pierce', min: 5, max: 14, unit: '%' },
       { prefix: '선제적인', suffix: '여명의', label: '초기 ATB 게이지', key: 'initAtb', min: 6, max: 16, unit: '%' },
       { prefix: '재생하는', suffix: '불멸의', label: '턴당 체력 재생', key: 'regen', min: 5, max: 14, unit: '' },
-      { prefix: '비전의', suffix: '순환의', label: '쿨다운 단축 확률', key: 'cdReduceChance', min: 8, max: 20, unit: '%' }
+      { prefix: '비전의', suffix: '순환의', label: '쿨다운 단축 확률', key: 'cdReduceChance', min: 8, max: 20, unit: '%' },
+      { prefix: '집요한', suffix: '낙인의', label: '상태이상 적중', key: 'statusAcc', min: 6, max: 16, unit: '%' },
+      { prefix: '불굴의', suffix: '결계의', label: '효과 저항', key: 'statusRes', min: 6, max: 16, unit: '%' },
+      { prefix: '가속하는', suffix: '유성의', label: '행동 가속', key: 'haste', min: 5, max: 14, unit: '%' },
+      { prefix: '수호의', suffix: '성벽의', label: '피해 경감', key: 'dmgRed', min: 4, max: 10, unit: '%' }
     ];
 
     const SKILLBOOK_POOL = [
@@ -1218,10 +1378,25 @@
         });
         merged.party = rebuilt.slice(0, 4);
       }
-      if (!Array.isArray(merged.inventory)) merged.inventory = [];
-      merged.inventory.forEach(item => {
+      function normalizeEquipItem(item) {
+        if (!item || typeof item !== 'object') return;
         if (typeof item.locked !== 'boolean') item.locked = false;
         if (!Array.isArray(item.affixes)) item.affixes = [];
+        if (!item.fixedBase && !item.rolledBase && item.baseStat) {
+          item.fixedBase = Object.assign({}, item.baseStat);
+          item.rolledBase = {};
+        }
+        if (item.setId && EP1_SETS_MAP[item.setId] && !item.selectedChoiceId) {
+          item.selectedChoiceId = EP1_SETS_MAP[item.setId].choices[0].id;
+        }
+        if (item.relicId && EP1_RELICS_MAP[item.relicId] && !item.selectedChoiceId) {
+          item.selectedChoiceId = EP1_RELICS_MAP[item.relicId].choices[0].id;
+        }
+      }
+      if (!Array.isArray(merged.inventory)) merged.inventory = [];
+      merged.inventory.forEach(normalizeEquipItem);
+      Object.values(merged.roster).forEach(h => {
+        if (h && h.equip) Object.values(h.equip).forEach(normalizeEquipItem);
       });
       if (!Array.isArray(merged.skillbooks)) merged.skillbooks = [];
       if (!Array.isArray(merged.discoveredRelics)) merged.discoveredRelics = [];
@@ -1410,27 +1585,39 @@
       const slotObj = EQUIP_SLOTS[Math.floor(Math.random() * EQUIP_SLOTS.length)];
       const slot = slotObj.key;
 
-      // 유니크(교회 성물) 드롭 체크 (티어 2 이상 & 저확률)
+      // 유니크(교회 성물) 드롭 체크 (티어 2 이상 & 저확률 · 선택형 각인 탑재)
       if (!forceSetId && tier >= 2 && Math.random() < (isAbyss ? 0.12 : 0.05)) {
         const relic = EP1_RELICS[Math.floor(Math.random() * EP1_RELICS.length)];
         if (!state.discoveredRelics.includes(relic.id)) state.discoveredRelics.push(relic.id);
+        const fixedBase = Object.assign({}, relic.fixedBase || relic.baseStat);
+        const rolledBase = {};
+        Object.entries(relic.rolledBase || {}).forEach(([k, maxBonus]) => {
+          const minBonus = Math.max(1, Math.round(maxBonus * 0.5));
+          rolledBase[k] = Math.round(minBonus + (maxBonus - minBonus) * (isAbyss ? (0.5 + Math.random() * 0.5) : Math.random()));
+        });
+        const mergedBase = Object.assign({}, fixedBase);
+        Object.entries(rolledBase).forEach(([k, v]) => { mergedBase[k] = (mergedBase[k] || 0) + v; });
+
         return {
           uid: 'eq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
           rarity: 'unique',
           relicId: relic.id,
           setId: null,
+          selectedChoiceId: relic.choices[0].id,
           slot: relic.slot,
           tier: 3,
           name: relic.name,
           enhance: 0,
           locked: false,
           isPerfect: true,
-          baseStat: Object.assign({}, relic.baseStat),
+          fixedBase,
+          rolledBase,
+          baseStat: mergedBase,
           affixes: relic.affixes.map(a => Object.assign({}, a))
         };
       }
 
-      // 세트 아이템 판정
+      // 세트 아이템 판정 (선택형 각인 탑재)
       let setId = forceSetId;
       if (!setId && Math.random() < (tier >= 2 ? 0.24 : 0.14)) {
         const chosenSet = EP1_SETS[Math.floor(Math.random() * EP1_SETS.length)];
@@ -1441,25 +1628,30 @@
       }
 
       const rarity = setId ? 'set' : (Math.random() < 0.58 ? 'rare' : 'magic');
-      const tierMult = tier === 3 ? 1.55 : (tier === 2 ? 1.25 : 1.0);
-      const basePool = BASE_ITEM_NAMES[slot] || ['성전 장비'];
-      const baseName = basePool[Math.min(2, tier - 1)];
+      const slotDefs = BASE_ITEM_DEFS[slot] || BASE_ITEM_DEFS.weapon;
+      const baseDef = slotDefs[Math.min(slotDefs.length - 1, Math.max(0, tier - 1))];
+      const baseName = baseDef.name;
 
-      const baseStat = {};
-      if (slot === 'weapon') baseStat.atk = Math.round((12 + Math.random() * 5) * tierMult);
-      else if (slot === 'armor' || slot === 'pants') {
-        baseStat.hp = Math.round((36 + Math.random() * 14) * tierMult);
-        baseStat.def = Math.round((7 + Math.random() * 4) * tierMult);
-      } else if (slot === 'gloves' || slot === 'boots') {
-        baseStat.def = Math.round((5 + Math.random() * 3) * tierMult);
-        baseStat.spd = tier >= 2 ? 2 : 1;
-      } else {
-        baseStat.hp = Math.round((28 + Math.random() * 12) * tierMult);
-        baseStat.atk = Math.round((6 + Math.random() * 4) * tierMult);
-      }
+      // 1) 베이스 고정 수치 (Fixed Base)
+      const fixedBase = Object.assign({}, baseDef.fixed);
+      // 2) 베이스 가변 랜덤 롤 수치 (Rolled Base)
+      const rolledBase = {};
+      const rollRangeInfo = {};
+      Object.entries(baseDef.rollRange || {}).forEach(([k, [rMin, rMax]]) => {
+        const val = isAbyss
+          ? Math.round(rMin + (rMax - rMin) * (0.45 + Math.random() * 0.55))
+          : Math.round(rMin + (rMax - rMin) * Math.random());
+        rolledBase[k] = val;
+        rollRangeInfo[k] = [rMin, rMax];
+      });
 
-      // 레어/세트는 4~6줄 다중 옵션 생성!
-      const affixCount = rarity === 'magic' ? 2 : (Math.floor(Math.random() * 3) + 4); // 4, 5, 6줄
+      const baseStat = Object.assign({}, fixedBase);
+      Object.entries(rolledBase).forEach(([k, v]) => {
+        baseStat[k] = (baseStat[k] || 0) + v;
+      });
+
+      // 3) 랜덤 추가 옵션 (매직 2줄 / 레어·세트 4~6줄)
+      const affixCount = rarity === 'magic' ? 2 : (Math.floor(Math.random() * 3) + 4);
       const shuffled = [...AFFIX_POOL].sort(() => Math.random() - 0.5).slice(0, affixCount);
       let rollRatioSum = 0;
 
@@ -1495,12 +1687,16 @@
         rarity,
         setId,
         relicId: null,
+        selectedChoiceId: setId ? EP1_SETS_MAP[setId].choices[0].id : null,
         slot,
         tier,
         name: fullName,
         enhance: 0,
         locked: false,
         isPerfect,
+        fixedBase,
+        rolledBase,
+        rollRangeInfo,
         baseStat,
         affixes
       };
@@ -1508,10 +1704,22 @@
 
     function getEnhancedEquipmentStats(item) {
       const mult = 1 + (item.enhance || 0) * 0.12;
+      const scaledFixed = {};
+      const scaledRolled = {};
       const scaledBase = {};
-      Object.keys(item.baseStat || {}).forEach(k => {
-        scaledBase[k] = Math.round(item.baseStat[k] * mult);
+
+      const fSrc = item.fixedBase || item.baseStat || {};
+      const rSrc = item.rolledBase || {};
+
+      Object.keys(fSrc).forEach(k => {
+        scaledFixed[k] = Math.round(fSrc[k] * mult);
+        scaledBase[k] = (scaledBase[k] || 0) + scaledFixed[k];
       });
+      Object.keys(rSrc).forEach(k => {
+        scaledRolled[k] = Math.round(rSrc[k] * mult);
+        scaledBase[k] = (scaledBase[k] || 0) + scaledRolled[k];
+      });
+
       const scaledAffixes = (item.affixes || []).map(a => {
         const boosted = Math.round(a.num * (1 + (item.enhance || 0) * 0.08));
         return Object.assign({}, a, {
@@ -1520,7 +1728,7 @@
           displayVal: `+${boosted}${a.unit || ''}`
         });
       });
-      return { scaledBase, scaledAffixes };
+      return { scaledFixed, scaledRolled, scaledBase, scaledAffixes };
     }
 
     function computeHeroStats(heroId) {
@@ -1529,7 +1737,6 @@
       if (!tpl || !inst) return null;
 
       const lvFactor = inst.lv - 1;
-      // 6성 상한 기준 성급 배율 (에리나는 풀강 시 일반 영웅 대비 약 +16% 강함)
       const starMult = 1 + (inst.star - 1) * (tpl.isChampion ? 0.11 : 0.085);
 
       let maxHp = Math.round((tpl.base.hp + tpl.growth.hp * lvFactor) * starMult);
@@ -1539,6 +1746,7 @@
       let crit = tpl.base.crit + (inst.star - 1);
       let critDmg = tpl.base.critDmg + (inst.star - 1) * 3;
       let pierce = 0, healPct = 0, bossDmgPct = 0, lifesteal = 0, initAtb = 0, regen = 0, cdReduceChance = 0, bonusShieldBreak = 0;
+      let statusAcc = 0, statusRes = 0, haste = 0, dmgRed = 0;
 
       // 기질 합산 (능력치 상한 캡 적용!)
       const qTotals = { atkPct: 0, hpPct: 0, defPct: 0, spd: 0, crit: 0 };
@@ -1555,17 +1763,29 @@
       const cappedSpd = Math.min(QUIRK_CAPS.spd, qTotals.spd);
       const cappedCrit = Math.min(QUIRK_CAPS.crit, qTotals.crit);
 
-      // 장비 & 세트 집계
+      // 장비 · 세트 · 성물 선택 각인 집계
       const setCounts = {};
+      const setChoiceMap = {};
+      const activeRelicChoices = [];
       let eqAtkPct = 0, eqHpPct = 0, eqDefPct = 0;
       let hasCrusaderSeal = false;
       let hasAgnesRing = false;
 
       Object.values(inst.equip || {}).forEach(item => {
         if (!item) return;
-        if (item.setId) setCounts[item.setId] = (setCounts[item.setId] || 0) + 1;
-        if (item.relicId === 'rel_crusader_seal') hasCrusaderSeal = true;
-        if (item.relicId === 'rel_agnes') hasAgnesRing = true;
+        if (item.setId) {
+          setCounts[item.setId] = (setCounts[item.setId] || 0) + 1;
+          if (!setChoiceMap[item.setId] && item.selectedChoiceId) {
+            setChoiceMap[item.setId] = item.selectedChoiceId;
+          }
+        }
+        if (item.relicId) {
+          if (item.relicId === 'rel_crusader_seal') hasCrusaderSeal = true;
+          if (item.relicId === 'rel_agnes') hasAgnesRing = true;
+          const rDef = EP1_RELICS_MAP[item.relicId];
+          const chosenId = item.selectedChoiceId || (rDef && rDef.choices[0].id);
+          if (chosenId) activeRelicChoices.push(chosenId);
+        }
 
         const { scaledBase, scaledAffixes } = getEnhancedEquipmentStats(item);
         if (scaledBase.atk) atk += scaledBase.atk;
@@ -1573,8 +1793,13 @@
         if (scaledBase.def) def += scaledBase.def;
         if (scaledBase.spd) spd += scaledBase.spd;
         if (scaledBase.crit) crit += scaledBase.crit;
+        if (scaledBase.critDmg) critDmg += scaledBase.critDmg;
         if (scaledBase.pierce) pierce += scaledBase.pierce;
         if (scaledBase.healPct) healPct += scaledBase.healPct;
+        if (scaledBase.statusAcc) statusAcc += scaledBase.statusAcc;
+        if (scaledBase.statusRes) statusRes += scaledBase.statusRes;
+        if (scaledBase.haste) haste += scaledBase.haste;
+        if (scaledBase.dmgRed) dmgRed += scaledBase.dmgRed;
 
         scaledAffixes.forEach(a => {
           const v = a.boostedNum;
@@ -1592,19 +1817,45 @@
           else if (a.key === 'cdReduceChance') cdReduceChance += v;
           else if (a.key === 'lifesteal') lifesteal += v;
           else if (a.key === 'bonusShieldBreak') bonusShieldBreak += v;
+          else if (a.key === 'statusAcc') statusAcc += v;
+          else if (a.key === 'statusRes') statusRes += v;
+          else if (a.key === 'haste') haste += v;
+          else if (a.key === 'dmgRed') dmgRed += v;
           else if (a.key === 'def') def += v;
           else if (a.key === 'hp') maxHp += v;
         });
       });
 
-      // 활성 세트 시너지 계산
+      // 성물 선택 각인 스탯 반영
+      activeRelicChoices.forEach(cid => {
+        if (cid === 'val_pierce') { pierce += 12; }
+        else if (cid === 'shd_aegis') { dmgRed += 12; }
+        else if (cid === 'shd_bastion') { statusRes += 20; }
+        else if (cid === 'chr_echo') { haste += 14; }
+        else if (cid === 'chr_grace') { healPct += 18; }
+        else if (cid === 'chl_overflow') { regen += 15; dmgRed += 8; }
+        else if (cid === 'chl_vigor') { healPct += 16; haste += 10; }
+        else if (cid === 'agn_purity') { statusRes += 24; }
+        else if (cid === 'agn_mercy') { haste += 12; }
+        else if (cid === 'ros_blood') { lifesteal += 6; }
+        else if (cid === 'ros_crit') { critDmg += 24; statusAcc += 15; }
+        else if (cid === 'crs_vanguard') { eqAtkPct += 10; eqDefPct += 10; }
+        else if (cid === 'crs_crusade') { haste += 10; crit += 8; bossDmgPct += 12; }
+        else if (cid === 'bel_dawn') { haste += 15; }
+        else if (cid === 'bel_chime') { cdReduceChance += 15; statusAcc += 16; }
+      });
+
+      // 활성 세트 시너지 + 선택형 각인 계산
       const activeSets = [];
       Object.keys(setCounts).forEach(sId => {
         const cnt = setCounts[sId];
         const sDef = EP1_SETS_MAP[sId];
         if (!sDef || cnt < 2) return;
         const tierActive = cnt >= 4 ? 4 : 2;
-        activeSets.push({ id: sId, name: sDef.name, count: cnt, tierActive, def: sDef });
+        const choiceId = setChoiceMap[sId] || sDef.choices[0].id;
+        const choiceObj = sDef.choices.find(c => c.id === choiceId) || sDef.choices[0];
+        activeSets.push({ id: sId, name: sDef.name, count: cnt, tierActive, def: sDef, choiceId, choiceName: choiceObj.name });
+
         if (sDef.bonus2.atkPct) eqAtkPct += sDef.bonus2.atkPct;
         if (sDef.bonus2.hpPct) eqHpPct += sDef.bonus2.hpPct;
         if (sDef.bonus2.defPct) eqDefPct += sDef.bonus2.defPct;
@@ -1614,16 +1865,33 @@
         if (sDef.bonus2.healPct) healPct += sDef.bonus2.healPct;
         if (sDef.bonus2.lifesteal) lifesteal += sDef.bonus2.lifesteal;
         if (sDef.bonus2.bossDmgPct) bossDmgPct += sDef.bonus2.bossDmgPct;
+
         if (tierActive === 4) {
           if (sDef.bonus4.crit) crit += sDef.bonus4.crit;
           if (sDef.bonus4.spd) spd += sDef.bonus4.spd;
           if (sDef.bonus4.bonusShieldBreak) bonusShieldBreak += sDef.bonus4.bonusShieldBreak;
           if (sDef.bonus4.cdReduceChance) cdReduceChance += Math.round(sDef.bonus4.cdReduceChance * 100);
+
+          // 세트 4세트 선택 각인 보너스
+          if (choiceId === 'dawn_bulwark') { dmgRed += 8; statusRes += 14; }
+          else if (choiceId === 'dawn_judgment') { bonusShieldBreak += 1; }
+          else if (choiceId === 'inq_execution') { statusAcc += 16; }
+          else if (choiceId === 'inq_zeal') { haste += 12; }
+          else if (choiceId === 'pil_sanctuary') { healPct += 12; }
+          else if (choiceId === 'pil_hymn') { haste += 10; statusRes += 15; }
+          else if (choiceId === 'asc_martyr') { dmgRed += 10; lifesteal += 5; }
+          else if (choiceId === 'asc_frenzy') { critDmg += 26; }
+          else if (choiceId === 'ast_chrono') { haste += 14; }
+          else if (choiceId === 'ast_omen') { statusAcc += 18; cdReduceChance += 15; initAtb += 12; }
+          else if (choiceId === 'cry_eternal') { dmgRed += 9; }
+          else if (choiceId === 'cry_bane') { bossDmgPct += 16; pierce += 10; }
         }
       });
 
       // 전술 스킬북 보너스
-      if (inst.skillbookId === 'sb_guard') eqDefPct += 8;
+      if (inst.skillbookId === 'sb_guard') { eqDefPct += 8; dmgRed += 6; }
+      if (inst.skillbookId === 'sb_detonate') { statusAcc += 10; }
+      if (inst.skillbookId === 'sb_time') { haste += 8; }
       if (inst.skillbookId === 'sb_shield') bonusShieldBreak += 1;
       if (inst.skillbookId === 'sb_grace') { healPct += 18; initAtb += 10; }
 
@@ -1636,8 +1904,11 @@
       if (cs.off_key) { initAtb += 25; crit += 10; }
       eqHpPct += (cs.grd_1 || 0) * 4;
       eqDefPct += (cs.grd_1 || 0) * 3;
+      statusRes += (cs.grd_2 || 0) * 6;
       spd += (cs.tac_1 || 0) * 1;
+      haste += (cs.tac_1 || 0) * 4;
       cdReduceChance += (cs.tac_3 || 0) * 8;
+      statusAcc += (cs.tac_4 || 0) * 6;
       if (cs.tac_key) { initAtb += 15; }
 
       // 영웅 개인 HSP 전술 브랜치 보너스 합산
@@ -1694,13 +1965,15 @@
       def = Math.round(def * (1 + (cappedDefPct + eqDefPct + erinaSynergy) / 100));
       spd = Math.max(4, spd + cappedSpd);
       crit = Math.min(85, Math.max(1, crit + cappedCrit));
+      dmgRed = Math.min(55, dmgRed);
 
-      const power = Math.round(maxHp * 0.45 + atk * 3.2 + def * 2.4 + spd * 6 + crit * 2);
+      const power = Math.round(maxHp * 0.45 + atk * 3.2 + def * 2.4 + spd * 6 + crit * 2 + (haste + statusAcc + dmgRed) * 1.5);
 
       return {
         maxHp, atk, def, spd, crit, critDmg, pierce, healPct, bossDmgPct,
         lifesteal, initAtb, regen, cdReduceChance, bonusShieldBreak,
-        activeSets, setCounts, hasAgnesRing,
+        statusAcc, statusRes, haste, dmgRed,
+        activeSets, activeRelicChoices, setCounts, hasAgnesRing,
         quirkCaps: { cappedAtkPct, cappedHpPct, cappedDefPct, cappedSpd, cappedCrit },
         power
       };
@@ -1799,6 +2072,7 @@
         const tpl = ALL_HEROES_MAP[hid];
         const inst = state.roster[hid];
         const st = computeHeroStats(hid);
+        const aegisShield = st.activeRelicChoices.includes('shd_aegis') ? Math.round(st.maxHp * 0.15) : 0;
         return {
           uid: 'ally_' + idx,
           heroId: hid,
@@ -1822,7 +2096,12 @@
           regen: st.regen,
           cdReduceChance: st.cdReduceChance,
           bonusShieldBreak: st.bonusShieldBreak,
+          statusAcc: st.statusAcc,
+          statusRes: st.statusRes,
+          haste: st.haste,
+          dmgRed: st.dmgRed,
           activeSets: st.activeSets,
+          activeRelicChoices: st.activeRelicChoices,
           hasAgnesRing: st.hasAgnesRing,
           skillbookId: inst.skillbookId,
           skillLevels: inst.skillLevels,
@@ -1835,7 +2114,7 @@
           debuffs: { bleed: 0, defBreak: 0, mark: 0 },
           cheatDeathUsed: false,
           cmdReviveUsed: false,
-          champShield: (tpl.isChampion ? Math.round(st.maxHp * 0.2) : 0) + Math.round(st.maxHp * startFloorShieldPct),
+          champShield: (tpl.isChampion ? Math.round(st.maxHp * 0.2) : 0) + Math.round(st.maxHp * startFloorShieldPct) + aegisShield,
           dmgDealt: 0,
           healDone: 0
         };
@@ -1856,7 +2135,7 @@
         maxSp: Math.min(8, 6 + Math.floor((cs.tac_2 || 0) / 2)),
         allies,
         enemies: [],
-        activeActor: null, // { side: 'ally'|'enemy', uid }
+        activeActor: null,
         selectedSkillIdx: 0,
         logs: [`⚔️ [${dungeon.name} · ${diff.label}] 원정을 개시합니다!`],
         floorBanner: null,
@@ -1875,7 +2154,6 @@
       const isBoss = floor % 10 === 0;
       const isElite = !isBoss && floor % 5 === 0;
       const dIdx = Math.max(0, DUNGEONS.findIndex(d => d.id === c.dungeonId));
-      // 100층 구조에 맞춘 완만하고 정교한 층별 스케일링
       const scale = (1 + (floor - 1) * 0.045 + dIdx * 0.42) * c.diffMult;
 
       const list = [];
@@ -1889,30 +2167,30 @@
         list.push({
           uid: 'en_boss', name: `${bossNames[dIdx % bossNames.length]} (${floor}F 보스)`, isBoss: true, isElite: false, row: 1,
           hp: Math.round(540 * scale), maxHp: Math.round(540 * scale),
-          atk: Math.round(31 * scale), def: Math.round(16 * scale), spd: 12,
-          shield: Math.min(7, 4 + Math.floor(floor / 25)), maxShield: Math.min(7, 4 + Math.floor(floor / 25)), brokenTurns: 0, atb: 25,
+          atk: Math.round(31 * scale), def: Math.round(16 * scale), spd: 12, statusRes: 18,
+          shield: Math.min(7, 4 + Math.floor(floor / 25)), maxShield: Math.min(7, 4 + Math.floor(floor / 25)), brokenTurns: 0, breakJudgment: false, atb: 25,
           debuffs: { bleed: 0, defBreak: 0, mark: 0 }, nextIntent: '심연 심판 (광역 + 밀치기)'
         });
         list.push({
           uid: 'en_add1', name: '심연 성전 근위병', isBoss: false, isElite: false, row: 2,
           hp: Math.round(220 * scale), maxHp: Math.round(220 * scale),
-          atk: Math.round(22 * scale), def: Math.round(12 * scale), spd: 10,
-          shield: 2, maxShield: 2, brokenTurns: 0, atb: 10,
+          atk: Math.round(22 * scale), def: Math.round(12 * scale), spd: 10, statusRes: 8,
+          shield: 2, maxShield: 2, brokenTurns: 0, breakJudgment: false, atb: 10,
           debuffs: { bleed: 0, defBreak: 0, mark: 0 }, nextIntent: '전열 압박 타격'
         });
       } else if (isElite) {
         list.push({
           uid: 'en_elite', name: `이단 처형집행관 (${floor}F 정예)`, isBoss: false, isElite: true, row: 1,
           hp: Math.round(350 * scale), maxHp: Math.round(350 * scale),
-          atk: Math.round(27 * scale), def: Math.round(14 * scale), spd: 11,
-          shield: 3, maxShield: 3, brokenTurns: 0, atb: 20,
+          atk: Math.round(27 * scale), def: Math.round(14 * scale), spd: 11, statusRes: 12,
+          shield: 3, maxShield: 3, brokenTurns: 0, breakJudgment: false, atb: 20,
           debuffs: { bleed: 0, defBreak: 0, mark: 0 }, nextIntent: '처형 강타 (전열 밀치기)'
         });
         list.push({
           uid: 'en_e2', name: '저주받은 수도사', isBoss: false, isElite: false, row: 2,
           hp: Math.round(175 * scale), maxHp: Math.round(175 * scale),
-          atk: Math.round(20 * scale), def: Math.round(9 * scale), spd: 12,
-          shield: 2, maxShield: 2, brokenTurns: 0, atb: 15,
+          atk: Math.round(20 * scale), def: Math.round(9 * scale), spd: 12, statusRes: 8,
+          shield: 2, maxShield: 2, brokenTurns: 0, breakJudgment: false, atb: 15,
           debuffs: { bleed: 0, defBreak: 0, mark: 0 }, nextIntent: '후열 암흑 화살'
         });
       } else {
@@ -1928,9 +2206,11 @@
             atk: Math.round((17 + i * 2) * scale),
             def: Math.round(8 * scale),
             spd: 9 + (i % 3),
+            statusRes: 5,
             shield: floor >= 20 ? 2 : 1,
             maxShield: floor >= 20 ? 2 : 1,
             brokenTurns: 0,
+            breakJudgment: false,
             atb: 10 + i * 12,
             debuffs: { bleed: 0, defBreak: 0, mark: 0 },
             nextIntent: i === count - 1 ? '후열 견제 사격' : '전열 강타'
@@ -1950,14 +2230,12 @@
         }
         const c = state.combat;
         if (c.activeActor) {
-          // 자동 전투 ON이고 아군 턴이면 자동 시전
           if (c.activeActor.side === 'ally' && state.autoBattle) {
             executeAutoAllyTurn();
           }
           return;
         }
 
-        // ATB 실시간 충전
         let readyUnit = null;
         const allUnits = [
           ...c.allies.filter(a => a.hp > 0).map(a => ({ side: 'ally', unit: a })),
@@ -1965,7 +2243,8 @@
         ];
 
         for (const item of allUnits) {
-          item.unit.atb += item.unit.spd * 0.85;
+          const hasteMult = item.side === 'ally' ? (1 + (item.unit.haste || 0) / 100) : 1.0;
+          item.unit.atb += item.unit.spd * 0.85 * hasteMult;
           if (item.unit.atb >= 100 && (!readyUnit || item.unit.atb > readyUnit.unit.atb)) {
             readyUnit = item;
           }
@@ -2011,7 +2290,7 @@
     }
 
     function onStartAllyTurn(ally) {
-      // 쿨다운 & 버프 감소
+      const c = state.combat;
       ally.cds = ally.cds.map(v => Math.max(0, v - 1));
       if (ally.buffs.guard > 0) ally.buffs.guard--;
       if (ally.buffs.atkUp > 0) ally.buffs.atkUp--;
@@ -2025,28 +2304,41 @@
           ally.hp = Math.min(ally.maxHp, ally.hp + 6);
         }
       }
-      // 보른 3각성 [도발하는 거석]: 전열(1~2열) 배치 시 매 턴 체력 6% 재생 및 적 전열 ATB -8%
       if (ally.awakeningId === 'awk_born_3' && ally.row <= 2 && ally.hp > 0) {
         ally.hp = Math.min(ally.maxHp, ally.hp + Math.round(ally.maxHp * 0.06));
-        if (state.combat) {
-          state.combat.enemies.filter(e => e.hp > 0).slice(0, 2).forEach(e => {
+        if (c) {
+          c.enemies.filter(e => e.hp > 0).slice(0, 2).forEach(e => {
             e.atb = Math.max(0, e.atb - 8);
           });
         }
       }
-      // 성녀 아그네스 반지 & 지휘관 수호학 긴급 지혈 자동 정화
-      const cmdCleanseChance = ((state.cmdSkills || {}).grd_4 || 0) * 15;
-      if (ally.hasAgnesRing || (cmdCleanseChance > 0 && Math.random() * 100 < cmdCleanseChance)) {
-        if (ally.debuffs.bleed > 0) ally.debuffs.bleed = 0;
-        else if (ally.debuffs.defBreak > 0) ally.debuffs.defBreak = 0;
-        else if (ally.debuffs.mark > 0) ally.debuffs.mark = 0;
+      // 여명 울림 각인: 25% 확률로 적 전열 ATB 견제
+      if (ally.activeRelicChoices.includes('bel_dawn') && c && Math.random() < 0.25) {
+        const frontEn = c.enemies.find(e => e.hp > 0);
+        if (frontEn) frontEn.atb = Math.max(0, frontEn.atb - 10);
+      }
+      // 자비의 기도 각인: 매 턴 가장 체력이 낮은 아군 18 치유
+      if (ally.activeRelicChoices.includes('agn_mercy') && c) {
+        const lowA = c.allies.filter(a => a.hp > 0).sort((a, b) => (a.hp / a.maxHp) - (b.hp / b.maxHp))[0];
+        if (lowA && lowA.hp < lowA.maxHp) {
+          lowA.hp = Math.min(lowA.maxHp, lowA.hp + 18);
+        }
       }
 
-      // 장비 턴당 생명력 재생
+      const cmdCleanseChance = ((state.cmdSkills || {}).grd_4 || 0) * 15;
+      if (ally.hasAgnesRing || (cmdCleanseChance > 0 && Math.random() * 100 < cmdCleanseChance)) {
+        let cleansed = false;
+        if (ally.debuffs.bleed > 0) { ally.debuffs.bleed = 0; cleansed = true; }
+        else if (ally.debuffs.defBreak > 0) { ally.debuffs.defBreak = 0; cleansed = true; }
+        else if (ally.debuffs.mark > 0) { ally.debuffs.mark = 0; cleansed = true; }
+        if (cleansed && ally.activeRelicChoices.includes('agn_purity') && ally.hp > 0) {
+          ally.hp = Math.min(ally.maxHp, ally.hp + Math.round(ally.maxHp * 0.06));
+        }
+      }
+
       if (ally.regen > 0 && ally.hp > 0 && ally.hp < ally.maxHp) {
         ally.hp = Math.min(ally.maxHp, ally.hp + ally.regen);
       }
-      // 출혈 피해
       if (ally.debuffs.bleed > 0) {
         const bleedDmg = Math.max(4, Math.round(ally.maxHp * 0.04 * ally.debuffs.bleed));
         ally.hp = Math.max(1, ally.hp - bleedDmg);
@@ -2097,14 +2389,12 @@
       const ally = c.allies.find(a => a.uid === c.activeActor.uid);
       if (!ally) return;
 
-      // 진형 이탈 상태면 자동 복귀 이동
       if (isAllyOutOfFormation(ally)) {
         const dir = ally.row > Math.max(...ally.prefRows) ? -1 : 1;
         moveAllyRow(dir);
         return;
       }
 
-      // 사제면 아군 체력 65% 이하 있을 때 치유 스킬 우선
       const inst = state.roster[ally.heroId];
       const unlocked = [true, inst.lv >= 6, inst.lv >= 14, inst.lv >= 22];
       let chosenIdx = 0;
@@ -2119,8 +2409,9 @@
       }
 
       const aliveEnemies = c.enemies.filter(e => e.hp > 0);
-      const target = aliveEnemies[0];
-      useAllySkill(chosenIdx, target ? target.uid : null);
+      // 실드 격파 취약 상태나 약화 중첩 적 우선 타겟팅
+      const priorityTarget = aliveEnemies.find(e => e.breakJudgment || e.brokenTurns > 0) || aliveEnemies[0];
+      useAllySkill(chosenIdx, priorityTarget ? priorityTarget.uid : null);
     }
 
     function moveAllyRow(delta) {
@@ -2141,6 +2432,38 @@
       c.logs.unshift(`🔄 [${moving.name}] 전술 위치 이동 (${moving.row}열 복귀 · SP +1)`);
       SoundEngine.playUiClick();
       finishActorTurn(moving);
+    }
+
+    // 신규 다이내믹 커맨드: 긴급 전술 개입 (SP 1 소모, 턴을 소모하지 않음!)
+    function triggerTacticalIntervention(mode) {
+      const c = state.combat;
+      if (!c || !c.activeActor || c.activeActor.side !== 'ally') return;
+      const actor = c.allies.find(a => a.uid === c.activeActor.uid);
+      if (!actor) return;
+      if (c.sp < 1) {
+        showToast('전술 SP가 부족합니다 (1 SP 필요).', 'error');
+        return;
+      }
+      c.sp -= 1;
+      SoundEngine.playSkillSfx('buff', false);
+
+      if (mode === 'advance') {
+        const candidates = c.allies.filter(a => a.hp > 0 && a.uid !== actor.uid).sort((a, b) => b.atb - a.atb);
+        const target = candidates[0] || actor;
+        target.atb = Math.min(100, target.atb + 35);
+        target.buffs.atkUp = Math.max(target.buffs.atkUp, 1);
+        triggerVfxOnCard(target.uid, '⚡ 긴급 호응 ATB+35%', 'text-amber-300', false, false);
+        c.logs.unshift(`⚡ [전술 개입 · 신속 호응] [${target.name}] ATB +35% 및 공격 상승!`);
+      } else {
+        const targetEn = c.enemies.filter(e => e.hp > 0).sort((a, b) => b.atb - a.atb)[0];
+        if (targetEn) {
+          targetEn.atb = Math.max(0, targetEn.atb - 28);
+          targetEn.debuffs.defBreak = Math.max(targetEn.debuffs.defBreak, 1);
+          triggerVfxOnCard(targetEn.uid, '⛓️ 전술 견제 ATB-28%', 'text-sky-300', false, false);
+          c.logs.unshift(`⛓️ [전술 개입 · 행동 저지] [${targetEn.name}] ATB -28% 후퇴 및 방어 약화!`);
+        }
+      }
+      renderExpeditionTab();
     }
 
     function useAllySkill(skillIdx, targetEnemyUid = null) {
@@ -2177,14 +2500,12 @@
         return;
       }
 
-      // SP 소모/획득
       if (sk.sp === 0) c.sp = Math.min(c.maxSp, c.sp + 1);
       else c.sp -= effectiveSpCost;
 
-      // 쿨다운 설정 (세트/성물/옵션 단축 확률 체크 + 스킬 5레벨 개조 효과 + 각성)
       const skLv = ally.skillLevels[skillIdx] || 1;
       let cdVal = sk.cd;
-      if (skLv >= 5 && cdVal > 1) cdVal -= 1; // 5레벨 궁극 개조: 쿨다운 1턴 영구 단축
+      if (skLv >= 5 && cdVal > 1) cdVal -= 1;
       if (cdVal > 0 && ally.cdReduceChance > 0 && Math.random() * 100 < ally.cdReduceChance) {
         cdVal = Math.max(0, cdVal - 1);
       }
@@ -2195,16 +2516,15 @@
 
       const skLvMult = 1 + (skLv - 1) * 0.09;
       let atkPower = ally.atk * (ally.buffs.atkUp > 0 ? 1.22 : 1.0);
-      // 벨라 1각성 [광전사의 갈증]: 체력 50% 이하 시 공격력 +22%
       if (awk === 'awk_bella_1' && ally.hp / ally.maxHp <= 0.5) {
         atkPower *= 1.22;
       }
-      // 고행 수도사 4세트 저체력 폭딜
-      if (ally.activeSets.some(s => s.id === 'set_ascetic' && s.tierActive === 4) && ally.hp / ally.maxHp <= 0.5) {
+      const ascetic4 = ally.activeSets.find(s => s.id === 'set_ascetic' && s.tierActive === 4);
+      const asceticThreshold = (ascetic4 && ascetic4.choiceId === 'asc_martyr') ? 0.65 : 0.5;
+      if (ascetic4 && ally.hp / ally.maxHp <= asceticThreshold) {
         atkPower *= 1.26;
       }
 
-      // 용사 에리나 전용 패시브 [성검의 가호] 및 스킬 3레벨 특화 정화
       if ((ally.isChampion || skLv >= 3) && sk.sp >= 1) {
         c.allies.forEach(a => {
           if (a.debuffs.bleed > 0) a.debuffs.bleed = 0;
@@ -2229,6 +2549,8 @@
           ? c.allies.filter(a => a.hp > 0)
           : [c.allies.filter(a => a.hp > 0).sort((a, b) => (a.hp / a.maxHp) - (b.hp / b.maxHp))[0]];
 
+        const pilgrim4 = ally.activeSets.find(s => s.id === 'set_pilgrim' && s.tierActive === 4);
+
         targets.forEach(t => {
           if (!t) return;
           let amt = Math.round(atkPower * sk.mult * healMult);
@@ -2237,14 +2559,12 @@
           }
           t.hp = Math.min(t.maxHp, t.hp + amt);
           t.debuffs.bleed = 0;
-          if (awk === 'awk_marco_2' && skillIdx === 2) {
-            t.debuffs.defBreak = 0;
-            t.debuffs.mark = 0;
+          if (ally.activeRelicChoices.includes('chr_grace')) {
+            if (t.debuffs.defBreak > 0) t.debuffs.defBreak = 0;
+            else if (t.debuffs.mark > 0) t.debuffs.mark = 0;
           }
-          if (awk === 'awk_sera_2' && skillIdx === 2) {
-            t.debuffs.defBreak = 0;
-            t.debuffs.mark = 0;
-          }
+          if (awk === 'awk_marco_2' && skillIdx === 2) { t.debuffs.defBreak = 0; t.debuffs.mark = 0; }
+          if (awk === 'awk_sera_2' && skillIdx === 2) { t.debuffs.defBreak = 0; t.debuffs.mark = 0; }
           if (awk === 'awk_nina_3' && skillIdx === 3) {
             if (t.debuffs.defBreak > 0) t.debuffs.defBreak = 0;
             else if (t.debuffs.mark > 0) t.debuffs.mark = 0;
@@ -2260,12 +2580,18 @@
             t.buffs.defUp = Math.max(t.buffs.defUp, 1);
           }
           ally.healDone += amt;
-          if (ally.activeSets.some(s => s.id === 'set_pilgrim' && s.tierActive === 4)) {
+          if (pilgrim4) {
             t.buffs.guard = Math.max(t.buffs.guard, 1);
+            if (pilgrim4.choiceId === 'pil_sanctuary') {
+              t.champShield = (t.champShield || 0) + Math.round(t.maxHp * 0.08);
+            }
           }
           triggerVfxOnCard(t.uid, `+${amt} 치유`, 'text-emerald-300', false, false);
         });
 
+        if (ally.activeRelicChoices.includes('chr_echo')) {
+          c.allies.forEach(a => { if (a.hp > 0) a.atb = Math.min(100, a.atb + 8); });
+        }
         if (awk === 'awk_elin_2' && skillIdx === 2) {
           c.allies.forEach(a => { if (a.hp > 0) a.atb = Math.min(100, a.atb + 12); });
         }
@@ -2273,8 +2599,8 @@
           c.allies.forEach(a => { if (a.hp > 0) a.atb = Math.min(100, a.atb + 20); });
         }
 
-        // 성광 순례자 4세트 SP 페이백
-        if (ally.activeSets.some(s => s.id === 'set_pilgrim' && s.tierActive === 4) && Math.random() < 0.4) {
+        const spRefundChance = pilgrim4 ? (pilgrim4.choiceId === 'pil_hymn' ? 0.55 : 0.40) : 0;
+        if (spRefundChance > 0 && Math.random() < spRefundChance) {
           c.sp = Math.min(c.maxSp, c.sp + 1);
         }
         c.logs.unshift(`✨ [${ally.name}] ${sk.name} 시전! 파티 생명력 회복`);
@@ -2318,7 +2644,9 @@
           });
           if (ally.isChampion) ally.buffs.guard = 2;
         }
-        // 보른 1각성 [불침번의 성채]: 방어/수호 스킬 시 아군 전체 1턴 피해 15% 경감
+        if (ally.activeRelicChoices.includes('chr_echo')) {
+          c.allies.forEach(a => { if (a.hp > 0) a.atb = Math.min(100, a.atb + 8); });
+        }
         if (awk === 'awk_born_1' && (skillIdx === 1 || skillIdx === 3)) {
           c.allies.forEach(a => { if (a.hp > 0) a.buffs.dmgRed15 = Math.max(a.buffs.dmgRed15 || 0, 1); });
         }
@@ -2338,11 +2666,15 @@
         let anyCrit = false;
         let hitMarkEnemy = false;
         let totalDetonatedStacks = 0;
+        const dawn4 = ally.activeSets.find(s => s.id === 'set_dawn' && s.tierActive === 4);
+        const inq4 = ally.activeSets.find(s => s.id === 'set_inquisitor' && s.tierActive === 4);
+        const ast4 = ally.activeSets.find(s => s.id === 'set_astrologer' && s.tierActive === 4);
 
         targets.forEach(en => {
           const hadMark = en.debuffs.mark > 0;
           const hadDefBreak = en.debuffs.defBreak > 0;
           const hadBleed = en.debuffs.bleed > 0;
+          const activeDebuffTypes = (hadMark ? 1 : 0) + (hadDefBreak ? 1 : 0) + (hadBleed ? 1 : 0);
           if (hadMark) hitMarkEnemy = true;
 
           let effCrit = ally.crit + ((ally.buffs.critUp || 0) > 0 ? 8 : 0);
@@ -2350,17 +2682,38 @@
           const isCrit = Math.random() * 100 < effCrit;
           if (isCrit) anyCrit = true;
 
+          // 실드 격파 심판(breakJudgment) 상태 적 공격 시 방어관통 +20% 및 처형 추가 피해
+          const judgmentPierce = en.breakJudgment ? 0.20 : 0;
+          const asceticPierce = (ascetic4 && ascetic4.choiceId === 'asc_frenzy' && ally.hp / ally.maxHp <= 0.65) ? 0.14 : 0;
           const extraPierce = ((awk === 'awk_garend_1' && skillIdx === 1) || (awk === 'awk_balthazar_3' && skillIdx === 3)) ? 0.15 : 0;
-          const effDef = Math.max(0, en.def * (hadDefBreak ? 0.65 : 1) * (1 - (sk.pierce || 0) - extraPierce - (ally.pierce / 100)));
+          const effDef = Math.max(0, en.def * (hadDefBreak ? 0.65 : 1) * (1 - (sk.pierce || 0) - extraPierce - judgmentPierce - asceticPierce - (ally.pierce / 100)));
           let rawDmg = Math.max(8, atkPower * sk.mult * skLvMult - effDef * 0.55);
 
-          if (en.brokenTurns > 0) rawDmg *= 1.35;
+          if (en.brokenTurns > 0) {
+            rawDmg *= (dawn4 && dawn4.choiceId === 'dawn_judgment') ? 1.53 : 1.35;
+          }
+          if (en.breakJudgment) {
+            rawDmg *= 1.18;
+            en.breakJudgment = false;
+            c.logs.unshift(`⚖️ [심판의 일격] [${ally.name}]이(가) 실드 격파 직후 취약한 [${en.name}]을(를) 강타!`);
+          }
           if (hadMark) {
             rawDmg *= 1.25;
-            // 리나 1각성 [백발백중 표식]: 아군 전체가 표식 대상에게 입히는 피해 +12%
             if (c.allies.some(a => a.hp > 0 && a.awakeningId === 'awk_lina_1')) {
               rawDmg *= 1.12;
             }
+          }
+          if (inq4 && activeDebuffTypes > 0) {
+            rawDmg *= 1.22;
+            if (inq4.choiceId === 'inq_zeal') ally.atb = Math.min(100, ally.atb + 10);
+          }
+          if (ally.activeRelicChoices.includes('ros_blood') && (hadBleed || hadMark)) {
+            rawDmg *= 1.16;
+          }
+          // 상태이상 연쇄 공명: 2종 이상 상태이상 중첩 적 공격 시 연쇄 파동 추가 피해!
+          if (activeDebuffTypes >= 2) {
+            rawDmg *= 1.16;
+            en.atb = Math.max(0, en.atb - 8);
           }
           if (awk === 'awk_baldric_3' && skillIdx === 3 && hadDefBreak) rawDmg *= 1.25;
           if (awk === 'awk_lina_2' && skillIdx === 2 && hadMark) rawDmg *= 1.25;
@@ -2371,7 +2724,7 @@
           }
 
           const cmdDebuffBonus = ((state.cmdSkills || {}).tac_4 || 0) * 0.05;
-          if ((ally.skillbookId === 'sb_detonate' || cmdDebuffBonus > 0) && (hadBleed || hadDefBreak || hadMark)) {
+          if ((ally.skillbookId === 'sb_detonate' || cmdDebuffBonus > 0) && activeDebuffTypes > 0) {
             rawDmg *= (1 + (ally.skillbookId === 'sb_detonate' ? 0.14 : 0) + cmdDebuffBonus);
           }
           if (en.isBoss || en.isElite) {
@@ -2382,10 +2735,12 @@
             const stacks = en.debuffs.bleed + en.debuffs.defBreak + en.debuffs.mark;
             totalDetonatedStacks += stacks;
             rawDmg += stacks * Math.round(atkPower * 0.65);
-            if (skLv < 3) en.debuffs.bleed = 0; // 3레벨 특화 시 출혈 소모 안 함
+            if (skLv < 3) en.debuffs.bleed = 0;
           }
           if (isCrit) {
-            const extraCritDmg = ((ally.buffs.critDmgUp || 0) > 0 ? 18 : 0) + (awk === 'awk_garend_1' && skillIdx === 1 ? 20 : 0);
+            const inqCritBonus = (inq4 && inq4.choiceId === 'inq_execution' && activeDebuffTypes >= 2) ? 32 : 0;
+            const relBossCrit = (ally.activeRelicChoices.includes('val_pierce') && (en.isBoss || en.isElite)) ? 25 : 0;
+            const extraCritDmg = ((ally.buffs.critDmgUp || 0) > 0 ? 18 : 0) + (awk === 'awk_garend_1' && skillIdx === 1 ? 20 : 0) + inqCritBonus + relBossCrit;
             rawDmg *= ((ally.critDmg + extraCritDmg) / 100);
           }
 
@@ -2393,18 +2748,19 @@
           en.hp = Math.max(0, en.hp - finalDmg);
           ally.dmgDealt += finalDmg;
 
-          // 지휘관 공세학: 적 처치 시 ATB 충전
+          if (isCrit && ally.activeRelicChoices.includes('ros_blood') === false && Object.values(state.roster[ally.heroId]?.equip || {}).some(it => it && it.relicId === 'rel_rosary')) {
+            ally.atb = Math.min(100, ally.atb + 10);
+          }
+
           const killAtbGain = ((state.cmdSkills || {}).off_4 || 0) * 12;
           if (en.hp <= 0 && killAtbGain > 0) {
             ally.atb = Math.min(100, ally.atb + killAtbGain);
           }
-          // 세리나 3각성 [혈화 대폭발]: 적 처치 시 쿨다운 -1턴 및 SP +1
           if (en.hp <= 0 && awk === 'awk_serina_3' && skillIdx === 3) {
             ally.cds = ally.cds.map(v => Math.max(0, v - 1));
             c.sp = Math.min(c.maxSp, c.sp + 1);
           }
 
-          // 흡혈 (벨라 1각성 반영)
           const totalLifesteal = (sk.lifesteal || 0) + (ally.lifesteal / 100) + (awk === 'awk_bella_1' && skillIdx === 1 ? 0.20 : 0);
           if (totalLifesteal > 0) {
             const healAmt = Math.round(finalDmg * totalLifesteal);
@@ -2429,25 +2785,37 @@
             if (en.shield === 0) {
               const extraBreakTurn = (state.cmdSkills || {}).off_3 || 0;
               en.brokenTurns = 1;
+              en.breakJudgment = true; // 실드 격파 심판 상태 활성화!
               if (extraBreakTurn > 0) en.debuffs.defBreak = Math.max(en.debuffs.defBreak, extraBreakTurn);
+              if (ally.activeRelicChoices.includes('val_lance')) {
+                en.debuffs.defBreak = Math.max(en.debuffs.defBreak, 2);
+                ally.atb = Math.min(100, ally.atb + 20);
+              }
               en.atb = Math.max(0, en.atb - 35);
               const tacWave = ((state.cmdSkills || {}).tac_5 || 0) * 8;
               if (tacWave > 0) c.enemies.forEach(x => { if (x.hp > 0) x.atb = Math.max(0, x.atb - tacWave); });
-              c.logs.unshift(`💥 [${en.name}] 강인도 실드 격파! 턴 지연 및 취약 상태!`);
+              c.logs.unshift(`💥 [${en.name}] 강인도 실드 격파! 턴 지연 및 [심판 취약] 상태!`);
             }
           }
 
-          if (sk.bleed) {
-            const extraBleed = ((awk === 'awk_serina_1' && (skillIdx === 0 || skillIdx === 1)) || (awk === 'awk_bella_3' && skillIdx === 3)) ? 1 : 0;
-            const extraBleedDur = (awk === 'awk_balthazar_1' && skillIdx === 1) ? 1 : 0;
-            en.debuffs.bleed += sk.bleed + extraBleed + extraBleedDur;
-          }
-          if (sk.breakDef || (awk === 'awk_lazar_1' && skillIdx === 1)) {
-            const dur = sk.breakDef ? (2 + (awk === 'awk_taric_2' && skillIdx === 2 ? 1 : 0)) : 1;
-            en.debuffs.defBreak = Math.max(en.debuffs.defBreak, dur);
-          }
-          if (sk.mark) {
-            en.debuffs.mark = Math.max(en.debuffs.mark, 2 + (awk === 'awk_balthazar_1' && skillIdx === 1 ? 1 : 0));
+          // 상태이상 적중(statusAcc) vs 적 효과저항(statusRes) 보정 (기본 부여율 100% + 적중/저항 차이에 따라 지속시간 보너스 또는 저항 판정)
+          const netAcc = (ally.statusAcc || 0) - (en.statusRes || 0);
+          const resistRoll = netAcc < 0 && Math.random() * 100 < Math.min(45, Math.abs(netAcc));
+          const bonusDur = netAcc >= 25 && Math.random() < 0.35 ? 1 : 0;
+
+          if (!resistRoll) {
+            if (sk.bleed) {
+              const extraBleed = ((awk === 'awk_serina_1' && (skillIdx === 0 || skillIdx === 1)) || (awk === 'awk_bella_3' && skillIdx === 3)) ? 1 : 0;
+              const extraBleedDur = (awk === 'awk_balthazar_1' && skillIdx === 1) ? 1 : 0;
+              en.debuffs.bleed += sk.bleed + extraBleed + extraBleedDur + bonusDur;
+            }
+            if (sk.breakDef || (awk === 'awk_lazar_1' && skillIdx === 1)) {
+              const dur = (sk.breakDef ? (2 + (awk === 'awk_taric_2' && skillIdx === 2 ? 1 : 0)) : 1) + bonusDur;
+              en.debuffs.defBreak = Math.max(en.debuffs.defBreak, dur);
+            }
+            if (sk.mark) {
+              en.debuffs.mark = Math.max(en.debuffs.mark, 2 + (awk === 'awk_balthazar_1' && skillIdx === 1 ? 1 : 0) + bonusDur);
+            }
           }
           if (awk === 'awk_erina_2' && skillIdx === 2) {
             if (en.debuffs.defBreak > 0) en.debuffs.defBreak += 1;
@@ -2455,6 +2823,8 @@
           }
 
           const branchPush = ally.role === '궁수' ? ((ally.hspNodes.b3 || 0) * 4) : 0;
+          const setPush = ast4 ? (12 + (ast4.choiceId === 'ast_chrono' ? 8 : 0)) : 0;
+          const sbPush = ally.skillbookId === 'sb_time' ? 8 : 0;
           let extraPush = 0;
           if (awk === 'awk_serina_2' && skillIdx === 2) extraPush += 10;
           if (awk === 'awk_taric_1' && skillIdx === 1) extraPush += 12;
@@ -2465,10 +2835,11 @@
           if (awk === 'awk_lazar_3' && skillIdx === 3) extraPush += 15;
           if (awk === 'awk_erina_3' && skillIdx === 3) extraPush += 15;
 
-          const totalPush = (sk.atbPush || 0) + branchPush + extraPush;
+          const totalPush = (sk.atbPush || 0) + branchPush + setPush + sbPush + extraPush;
           if (totalPush > 0) en.atb = Math.max(0, en.atb - totalPush);
 
-          triggerVfxOnCard(en.uid, isCrit ? `💥 치명 -${finalDmg}` : `-${finalDmg}`, isCrit ? 'text-amber-300 text-base' : 'text-white', true, isCrit);
+          const chainTag = activeDebuffTypes >= 2 ? ' ⚡연쇄!' : '';
+          triggerVfxOnCard(en.uid, isCrit ? `💥 치명 -${finalDmg}${chainTag}` : `-${finalDmg}${chainTag}`, isCrit ? 'text-amber-300 text-base' : 'text-white', true, isCrit);
         });
 
         // 공격 후 발동 각성 패시브
@@ -2517,13 +2888,13 @@
 
       if (enemy.brokenTurns > 0) {
         enemy.brokenTurns = 0;
+        enemy.breakJudgment = false;
         enemy.shield = enemy.maxShield;
         c.logs.unshift(`⚡ [${enemy.name}] 실드 복구 및 자세 재정비!`);
         finishActorTurn(enemy);
         return;
       }
 
-      // 적 출혈 피해 (세리나 1각성 [심연의 출혈독] +25% 증폭)
       if (enemy.debuffs.bleed > 0) {
         const bleedMult = c.allies.some(a => a.hp > 0 && a.awakeningId === 'awk_serina_1') ? 1.25 : 1.0;
         const bDmg = Math.max(5, Math.round(enemy.maxHp * 0.045 * enemy.debuffs.bleed * bleedMult));
@@ -2542,7 +2913,6 @@
         return;
       }
 
-      // 보스 광역기 또는 정예/일반 타격
       const isAoe = enemy.isBoss && Math.random() < 0.45;
       const targets = isAoe
         ? aliveAllies
@@ -2557,10 +2927,14 @@
         let dmg = Math.max(6, Math.round((enemy.atk * (isAoe ? 0.72 : 1.0)) - target.def * (target.buffs.defUp > 0 ? 0.8 : 0.55)));
         if (target.buffs.guard > 0) dmg = Math.round(dmg * 0.6);
         if ((target.buffs.dmgRed15 || 0) > 0) dmg = Math.round(dmg * 0.85);
+        // 신규 피해 경감(dmgRed) 스탯 및 선봉 맹세 각인 반영
+        const vanguardRed = (target.activeRelicChoices.includes('crs_vanguard') && target.row <= 2) ? 8 : 0;
+        const totalDmgRed = Math.min(60, (target.dmgRed || 0) + vanguardRed);
+        if (totalDmgRed > 0) dmg = Math.round(dmg * (1 - totalDmgRed / 100));
+
         if (activeDrakeRescue && lowestHpAlly && target.uid === lowestHpAlly.uid) dmg = Math.round(dmg * 0.70);
         if (target.skillbookId === 'sb_guard' && target.row <= 2) dmg = Math.round(dmg * 0.9);
 
-        // 용사 에리나 초기 성검 보호막 흡수
         if (target.champShield > 0) {
           const absorbed = Math.min(target.champShield, dmg);
           target.champShield -= absorbed;
@@ -2570,30 +2944,37 @@
         target.hp = Math.max(0, target.hp - dmg);
         triggerVfxOnCard(target.uid, `-${dmg}`, 'text-rose-400', true, false);
 
-        // 보른 2각성 [보복의 철벽]: 피격 시 방어력의 50% 반격
+        if (target.activeRelicChoices.includes('shd_bastion') && enemy.hp > 0) {
+          enemy.atb = Math.max(0, enemy.atb - 10);
+        }
+
         if (target.awakeningId === 'awk_born_2' && target.hp > 0 && enemy.hp > 0) {
           const cntDmg = Math.max(3, Math.round(target.def * 0.50));
           enemy.hp = Math.max(0, enemy.hp - cntDmg);
           triggerVfxOnCard(enemy.uid, `🛡️ 반격 -${cntDmg}`, 'text-amber-300', false, false);
         }
 
-        // 아란크리드 여명 성갑 4세트 신성 반사
-        if (target.activeSets.some(s => s.id === 'set_dawn' && s.tierActive === 4) && enemy.hp > 0) {
-          const refDmg = Math.max(4, Math.round(target.def * 0.65));
+        const dawn4 = target.activeSets.find(s => s.id === 'set_dawn' && s.tierActive === 4);
+        if (dawn4 && enemy.hp > 0) {
+          const refRatio = dawn4.choiceId === 'dawn_bulwark' ? 0.85 : 0.65;
+          const refDmg = Math.max(4, Math.round(target.def * refRatio));
           enemy.hp = Math.max(0, enemy.hp - refDmg);
           if (enemy.shield > 0) enemy.shield = Math.max(0, enemy.shield - 1);
           triggerVfxOnCard(enemy.uid, `✨ 반사 -${refDmg}`, 'text-emerald-300', false, false);
         }
 
-        // 침묵의 묘지 수호자 4세트 구원 부활
-        if (target.hp <= 0 && !target.cheatDeathUsed && target.activeSets.some(s => s.id === 'set_crypt' && s.tierActive === 4)) {
+        const crypt4 = target.activeSets.find(s => s.id === 'set_crypt' && s.tierActive === 4);
+        if (target.hp <= 0 && !target.cheatDeathUsed && crypt4) {
           target.cheatDeathUsed = true;
-          target.hp = Math.round(target.maxHp * 0.35);
+          const revivePct = crypt4.choiceId === 'cry_eternal' ? 0.55 : 0.35;
+          target.hp = Math.round(target.maxHp * revivePct);
+          if (crypt4.choiceId === 'cry_eternal') {
+            target.champShield = (target.champShield || 0) + Math.round(target.maxHp * 0.20);
+          }
           c.sp = Math.min(c.maxSp, c.sp + 1);
-          c.logs.unshift(`🕊️ [침묵의 묘지 수호자] 성광 부활! [${target.name}] 체력 35%로 복귀!`);
+          c.logs.unshift(`🕊️ [침묵의 묘지 수호자] 성광 부활! [${target.name}] 체력 ${Math.round(revivePct * 100)}%로 복귀!`);
         }
 
-        // 지휘관 수호학 키스톤 [불멸의 대성당] 부활
         if (target.hp <= 0 && !target.cmdReviveUsed && (state.cmdSkills || {}).grd_key) {
           target.cmdReviveUsed = true;
           target.hp = Math.round(target.maxHp * 0.45);
@@ -2601,8 +2982,9 @@
         }
       });
 
-      // 정예·보스 강제 진형 이동(밀치기) 기믹 (지휘관 수호학 부동의 진형 저항 반영)
-      const moveResist = ((state.cmdSkills || {}).grd_2 || 0) * 15;
+      // 정예·보스 강제 진형 이동(밀치기) 기믹 (지휘관 수호학 + 효과 저항 반영)
+      const frontTarget = c.allies[0];
+      const moveResist = ((state.cmdSkills || {}).grd_2 || 0) * 15 + (frontTarget ? Math.round((frontTarget.statusRes || 0) * 0.6) : 0);
       if ((enemy.isBoss || enemy.isElite) && !isAoe && Math.random() < 0.35 && Math.random() * 100 >= moveResist && c.allies.length >= 2) {
         const front = c.allies[0];
         if (front && front.hp > 0) {
@@ -2907,7 +3289,7 @@
               </div>
 
               <div class="mt-2 flex flex-wrap gap-1 text-[11px]">
-                ${e.brokenTurns > 0 ? '<span class="rounded bg-amber-500/30 px-1.5 py-0.5 font-bold text-amber-200">실드 격파!</span>' : ''}
+                ${e.brokenTurns > 0 ? '<span class="rounded bg-amber-500/30 px-1.5 py-0.5 font-bold text-amber-200">실드 격파!</span>' : ''}${e.breakJudgment ? '<span class="rounded bg-rose-500/30 px-1.5 py-0.5 font-bold text-rose-200">⚖️심판취약</span>' : ''}
                 ${e.debuffs.bleed > 0 ? `<span class="rounded bg-rose-500/20 px-1.5 py-0.5 text-rose-300">출혈${e.debuffs.bleed}</span>` : ''}
                 ${e.debuffs.defBreak > 0 ? `<span class="rounded bg-purple-500/20 px-1.5 py-0.5 text-purple-300">방어약화</span>` : ''}
                 ${e.debuffs.mark > 0 ? `<span class="rounded bg-amber-500/20 px-1.5 py-0.5 text-amber-300">표식</span>` : ''}
@@ -2942,7 +3324,9 @@
             <div class="rounded-2xl border border-amber-500/40 bg-[#121824] p-3 shadow-lg">
               <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <div class="text-xs font-bold text-amber-300">🎯 [${activeAlly.name}]의 행동 턴 · 전술 SP: <span class="text-sky-300">${c.sp}/${c.maxSp}</span></div>
-                <div class="flex items-center gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button data-tactical-intervene="advance" ${c.sp < 1 ? 'disabled' : ''} class="rounded-lg border border-amber-500/45 bg-amber-500/15 px-2.5 py-1 text-xs font-bold text-amber-200 hover:bg-amber-500/25 disabled:opacity-40" title="턴 소모 없이 SP 1 소모: 다음 아군 ATB +35% 및 공격 상승">⚡ 호응 (1SP)</button>
+                  <button data-tactical-intervene="delay" ${c.sp < 1 ? 'disabled' : ''} class="rounded-lg border border-sky-500/45 bg-sky-500/15 px-2.5 py-1 text-xs font-bold text-sky-200 hover:bg-sky-500/25 disabled:opacity-40" title="턴 소모 없이 SP 1 소모: 선두 적 ATB -28% 후퇴 및 방어 약화">⛓️ 견제 (1SP)</button>
                   <button data-move-row="-1" ${activeAlly.row <= 1 ? 'disabled' : ''} class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-200 disabled:opacity-40">← 전진</button>
                   <button data-move-row="1" ${activeAlly.row >= 4 ? 'disabled' : ''} class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-200 disabled:opacity-40">후퇴 →</button>
                 </div>
@@ -3253,18 +3637,57 @@
       `;
     }
 
+    function renderEquipChoiceBoxHtml(item, contextPrefix) {
+      if (item.setId && EP1_SETS_MAP[item.setId]) {
+        const sDef = EP1_SETS_MAP[item.setId];
+        const curId = item.selectedChoiceId || sDef.choices[0].id;
+        return `
+          <div class="mt-2 rounded-lg border border-emerald-500/35 bg-emerald-950/25 p-2 text-[11px]">
+            <div class="font-bold text-emerald-300">⚜️ 세트 선택 각인 (4세트 시 활성)</div>
+            <div class="mt-1 grid grid-cols-1 gap-1 sm:grid-cols-2">
+              ${sDef.choices.map(ch => `
+                <button data-cycle-equip-choice="${contextPrefix}:${item.uid}:${ch.id}" class="rounded border px-2 py-1 text-left transition ${curId === ch.id ? 'border-emerald-400 bg-emerald-500/20 text-emerald-100 font-bold' : 'border-slate-700 bg-slate-900/70 text-slate-400 hover:text-slate-200'}">
+                  <div>${curId === ch.id ? '✅ ' : ''}${ch.name}</div>
+                  <div class="text-[10px] opacity-85">${ch.desc}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+      if (item.relicId && EP1_RELICS_MAP[item.relicId]) {
+        const rDef = EP1_RELICS_MAP[item.relicId];
+        const curId = item.selectedChoiceId || rDef.choices[0].id;
+        return `
+          <div class="mt-2 rounded-lg border border-amber-500/40 bg-amber-950/25 p-2 text-[11px]">
+            <div class="font-bold text-amber-300">👑 성물 선택 각인 (즉시 적용)</div>
+            <div class="mt-1 grid grid-cols-1 gap-1 sm:grid-cols-2">
+              ${rDef.choices.map(ch => `
+                <button data-cycle-equip-choice="${contextPrefix}:${item.uid}:${ch.id}" class="rounded border px-2 py-1 text-left transition ${curId === ch.id ? 'border-amber-400 bg-amber-500/20 text-amber-100 font-bold' : 'border-slate-700 bg-slate-900/70 text-slate-400 hover:text-slate-200'}">
+                  <div>${curId === ch.id ? '✅ ' : ''}${ch.name}</div>
+                  <div class="text-[10px] opacity-85">${ch.desc}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
     function renderArmoryTab() {
       const container = document.getElementById('tab-armory');
       if (!container) return;
 
       const itemsHtml = state.inventory.length === 0
-        ? `<div class="rounded-2xl border border-slate-800 bg-[#111622] p-8 text-center text-sm text-slate-400">무기고가 비어 있습니다. 원정에서 전리품을 확보하거나 아래 성당 공방 천장 제작을 이용하세요.</div>`
+        ? `<div class="rounded-2xl border border-slate-800 bg-[#111622] p-8 text-center text-sm text-slate-400">무기고가 비어 있습니다. 원정에서 전리품을 확보하세요.</div>`
         : state.inventory.map(item => {
-          const { scaledBase, scaledAffixes } = getEnhancedEquipmentStats(item);
+          const { scaledFixed, scaledRolled, scaledAffixes } = getEnhancedEquipmentStats(item);
           const enhClass = item.enhance >= 10 ? 'enhance-aura-mythic' : item.enhance >= 7 ? 'enhance-aura-high' : item.enhance >= 4 ? 'enhance-aura-mid' : '';
           const setClass = item.setId ? 'set-item-frame' : '';
           const rarityColor = item.rarity === 'unique' ? 'text-amber-300' : item.rarity === 'set' ? 'text-emerald-300' : item.rarity === 'rare' ? 'text-yellow-300' : 'text-sky-300';
-          const baseLine = Object.entries(scaledBase).map(([k, v]) => `${k.toUpperCase()} +${v}`).join(' · ');
+          const fixedLine = Object.entries(scaledFixed).map(([k, v]) => formatStatToken(k, v)).join(' · ');
+          const rolledLine = Object.entries(scaledRolled).map(([k, v]) => formatStatToken(k, v)).join(' · ');
 
           return `
             <div class="flex flex-col justify-between rounded-2xl border border-slate-700 bg-[#141a26] p-3.5 ${setClass} ${enhClass}">
@@ -3277,7 +3700,11 @@
                   </div>
                 </div>
                 <div class="mt-1 text-sm font-extrabold ${rarityColor}">${item.name}</div>
-                <div class="mt-0.5 text-[11px] font-semibold text-slate-200">${baseLine}</div>
+                <div class="mt-1 space-y-0.5 rounded-lg border border-slate-800 bg-slate-950/70 px-2 py-1.5 text-[11px]">
+                  <div class="text-slate-200"><span class="text-slate-400">[고정]</span> <b>${fixedLine || '없음'}</b></div>
+                  ${rolledLine ? `<div class="text-amber-200"><span class="text-amber-400">[랜덤롤]</span> <b>${rolledLine}</b></div>` : ''}
+                </div>
+                ${renderEquipChoiceBoxHtml(item, 'inv')}
                 <div class="mt-2 space-y-0.5 border-t border-slate-800/80 pt-1.5 text-[11px]">
                   ${scaledAffixes.map(a => `
                     <div class="flex justify-between">
@@ -3304,7 +3731,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/30 bg-[#121723] p-4">
           <div>
             <h2 class="text-lg font-extrabold text-white">⚒️ 성당 공방 · 무기고 (${state.inventory.length}개 보유)</h2>
-            <p class="text-xs text-slate-400">장비를 최대 +10까지 강화하거나, 미잠금 일반 장비를 분해해 영혼 파편을 수급합니다. (세트·성물은 순수 던전 파밍 전용)</p>
+            <p class="text-xs text-slate-400">베이스 아이템은 고유 <b>[고정]</b> 능력치와 드롭 시 결정되는 <b>[랜덤롤]</b> 수치를 함께 지니며, 세트·성물은 선택 각인을 자유롭게 전환할 수 있습니다.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button data-action="craft-set-locked" class="cursor-not-allowed rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2 text-xs font-bold text-slate-400">
@@ -3423,6 +3850,7 @@
             <div class="text-xs font-extrabold text-emerald-300">⚜️ ${s.name}</div>
             <div class="mt-1 text-[11px] text-slate-300"><b>2세트:</b> ${s.bonus2Desc}</div>
             <div class="mt-0.5 text-[11px] text-amber-200"><b>4세트:</b> ${s.bonus4Desc}</div>
+            <div class="mt-1 text-[10px] text-sky-300">✨ 선택 각인: ${s.choices.map(c => c.name).join(' / ')}</div>
           </div>
         `;
       }).join('');
@@ -3433,6 +3861,7 @@
           <div class="rounded-xl border ${found ? 'border-amber-500/50 bg-amber-950/25' : 'border-slate-800 bg-slate-900/50 opacity-60'} p-3">
             <div class="text-xs font-extrabold text-amber-300">👑 ${r.name}</div>
             <div class="mt-1 text-[11px] text-slate-300">${r.uniqueEffect}</div>
+            <div class="mt-1 text-[10px] text-amber-200/90">✨ 선택 각인: ${r.choices.map(c => c.name).join(' / ')}</div>
           </div>
         `;
       }).join('');
@@ -3669,7 +4098,7 @@
           <div class="space-y-4">
             ${erinaAwakenHtml}
 
-            <!-- 능력치 요약 -->
+            <!-- 기본 능력치 요약 -->
             <div class="grid grid-cols-3 gap-2 rounded-xl border border-slate-800 bg-slate-900/80 p-3 text-center text-xs sm:grid-cols-6">
               <div><span class="text-slate-400">체력</span><div class="font-bold text-emerald-300">${st.maxHp}</div></div>
               <div><span class="text-slate-400">공격</span><div class="font-bold text-rose-300">${st.atk}</div></div>
@@ -3678,6 +4107,35 @@
               <div><span class="text-slate-400">치명</span><div class="font-bold text-purple-300">${st.crit}%</div></div>
               <div><span class="text-slate-400">전투력</span><div class="font-extrabold text-white">${st.power}</div></div>
             </div>
+
+            <!-- 확장 전투 특수 능력치 -->
+            <div class="grid grid-cols-4 gap-1.5 rounded-xl border border-slate-800/90 bg-slate-950/75 p-2.5 text-center text-[11px] sm:grid-cols-8">
+              <div><span class="text-slate-400">치피</span><div class="font-bold text-amber-200">${st.critDmg}%</div></div>
+              <div><span class="text-slate-400">관통</span><div class="font-bold text-rose-200">${st.pierce}%</div></div>
+              <div><span class="text-slate-400">가속</span><div class="font-bold text-sky-200">+${st.haste}%</div></div>
+              <div><span class="text-slate-400">적중</span><div class="font-bold text-purple-200">+${st.statusAcc}%</div></div>
+              <div><span class="text-slate-400">저항</span><div class="font-bold text-emerald-200">+${st.statusRes}%</div></div>
+              <div><span class="text-slate-400">경감</span><div class="font-bold text-cyan-200">${st.dmgRed}%</div></div>
+              <div><span class="text-slate-400">실드파쇄</span><div class="font-bold text-orange-300">+${st.bonusShieldBreak}</div></div>
+              <div><span class="text-slate-400">치유효율</span><div class="font-bold text-teal-200">+${st.healPct}%</div></div>
+            </div>
+
+            <!-- 장착 중인 세트 · 성물 선택 각인 전환 패널 -->
+            ${(() => {
+              const specialEquips = Object.values(inst.equip || {}).filter(eq => eq && (eq.setId || eq.relicId));
+              if (specialEquips.length === 0) return '';
+              return `
+                <div class="space-y-1.5">
+                  <div class="text-xs font-bold text-emerald-300">✨ 장착 세트 · 성물 선택 각인 관리</div>
+                  ${specialEquips.map(eq => `
+                    <div class="rounded-xl border border-slate-800 bg-slate-900/75 p-2.5">
+                      <div class="text-xs font-bold text-white">${eq.name}</div>
+                      ${renderEquipChoiceBoxHtml(eq, 'hero_' + heroId)}
+                    </div>
+                  `).join('')}
+                </div>
+              `;
+            })()}
 
             <!-- 기질 5슬롯 & 캡 안내 -->
             <div>
@@ -3837,6 +4295,11 @@
         if (skillBtn && !skillBtn.disabled) {
           const idx = Number(skillBtn.getAttribute('data-use-skill'));
           useAllySkill(idx);
+          return;
+        }
+        const tacIntBtn = target.closest('[data-tactical-intervene]');
+        if (tacIntBtn && !tacIntBtn.disabled) {
+          triggerTacticalIntervention(tacIntBtn.getAttribute('data-tactical-intervene'));
           return;
         }
         const moveBtn = target.closest('[data-move-row]');
@@ -4086,6 +4549,36 @@
           saveGame(true);
           renderAll();
           showToast(`✨ [${item.name}] +${item.enhance} 강화 성공!`, 'success');
+          return;
+        }
+
+        const choiceBtn = target.closest('[data-cycle-equip-choice]');
+        if (choiceBtn) {
+          const [ctx, uid, choiceId] = choiceBtn.getAttribute('data-cycle-equip-choice').split(':');
+          if (ctx === 'inv') {
+            const it = state.inventory.find(x => x.uid === uid);
+            if (it) {
+              it.selectedChoiceId = choiceId;
+              SoundEngine.playUiClick();
+              saveGame(true);
+              renderArmoryTab();
+              showToast('✨ 장비 선택 각인이 전환되었습니다.', 'success');
+            }
+          } else if (ctx && ctx.startsWith('hero_')) {
+            const hid = ctx.slice(5);
+            const inst = state.roster[hid];
+            if (inst && inst.equip) {
+              const eq = Object.values(inst.equip).find(x => x && x.uid === uid);
+              if (eq) {
+                eq.selectedChoiceId = choiceId;
+                SoundEngine.playUiClick();
+                saveGame(true);
+                renderRosterTab();
+                openHeroDetailModal(hid);
+                showToast('✨ 장착 장비 선택 각인이 전환되었습니다.', 'success');
+              }
+            }
+          }
           return;
         }
 
