@@ -403,7 +403,7 @@
      *************************************************************************/
     const HERO_POOL = [
       {
-        id: 'h_born', name: '보른', title: '철벽 방패병', role: '탱커', prefRows: [1, 2],
+        id: 'h_born', name: '보른', title: '철벽 방패병', role: '전사', prefRows: [1, 2],
         base: { hp: 165, atk: 16, def: 18, spd: 10, crit: 6, critDmg: 150 },
         growth: { hp: 14.5, atk: 1.5, def: 1.6, spd: 0.15 },
         skills: [
@@ -414,7 +414,7 @@
         ]
       },
       {
-        id: 'h_baldric', name: '발드릭', title: '중장 진형사수', role: '탱커', prefRows: [1, 2],
+        id: 'h_baldric', name: '발드릭', title: '중장 진형사수', role: '전사', prefRows: [1, 2],
         base: { hp: 158, atk: 18, def: 16, spd: 11, crit: 8, critDmg: 150 },
         growth: { hp: 13.8, atk: 1.7, def: 1.45, spd: 0.18 },
         skills: [
@@ -425,7 +425,7 @@
         ]
       },
       {
-        id: 'h_drake', name: '드레이크', title: '성전 수호기사', role: '탱커', prefRows: [1, 2],
+        id: 'h_drake', name: '드레이크', title: '성전 수호기사', role: '전사', prefRows: [1, 2],
         base: { hp: 160, atk: 19, def: 17, spd: 11, crit: 9, critDmg: 155 },
         growth: { hp: 14.0, atk: 1.8, def: 1.5, spd: 0.18 },
         skills: [
@@ -436,7 +436,7 @@
         ]
       },
       {
-        id: 'h_garend', name: '가렌드', title: '장창 관통병', role: '근접', prefRows: [1, 2],
+        id: 'h_garend', name: '가렌드', title: '장창 관통병', role: '수호자', prefRows: [1, 2],
         base: { hp: 132, atk: 24, def: 12, spd: 13, crit: 12, critDmg: 160 },
         growth: { hp: 11.2, atk: 2.35, def: 1.0, spd: 0.22 },
         skills: [
@@ -447,7 +447,7 @@
         ]
       },
       {
-        id: 'h_serina', name: '세리나', title: '독날 암습자', role: '근접', prefRows: [1, 2],
+        id: 'h_serina', name: '세리나', title: '독날 암습자', role: '수호자', prefRows: [1, 2],
         base: { hp: 120, atk: 25, def: 10, spd: 16, crit: 16, critDmg: 170 },
         growth: { hp: 10.2, atk: 2.4, def: 0.85, spd: 0.28 },
         skills: [
@@ -458,7 +458,7 @@
         ]
       },
       {
-        id: 'h_bella', name: '벨라', title: '선혈 광전사', role: '근접', prefRows: [1, 2],
+        id: 'h_bella', name: '벨라', title: '선혈 광전사', role: '수호자', prefRows: [1, 2],
         base: { hp: 144, atk: 26, def: 11, spd: 13, crit: 14, critDmg: 165 },
         growth: { hp: 12.5, atk: 2.5, def: 0.9, spd: 0.2 },
         skills: [
@@ -469,7 +469,7 @@
         ]
       },
       {
-        id: 'h_balthazar', name: '발타자르', title: '황혼 마검제', role: '근접', prefRows: [1, 2],
+        id: 'h_balthazar', name: '발타자르', title: '황혼 마검제', role: '수호자', prefRows: [1, 2],
         base: { hp: 130, atk: 27, def: 11, spd: 14, crit: 15, critDmg: 170 },
         growth: { hp: 11.0, atk: 2.6, def: 0.95, spd: 0.22 },
         skills: [
@@ -480,7 +480,7 @@
         ]
       },
       {
-        id: 'h_lina', name: '리나', title: '표식 척후궁수', role: '원거리', prefRows: [3, 4],
+        id: 'h_lina', name: '리나', title: '표식 척후궁수', role: '궁수', prefRows: [3, 4],
         base: { hp: 114, atk: 24, def: 9, spd: 15, crit: 16, critDmg: 168 },
         growth: { hp: 9.8, atk: 2.35, def: 0.8, spd: 0.25 },
         skills: [
@@ -491,7 +491,7 @@
         ]
       },
       {
-        id: 'h_taric', name: '타릭', title: '파쇄 석궁수', role: '원거리', prefRows: [3, 4],
+        id: 'h_taric', name: '타릭', title: '파쇄 석궁수', role: '궁수', prefRows: [3, 4],
         base: { hp: 122, atk: 25, def: 11, spd: 12, crit: 13, critDmg: 165 },
         growth: { hp: 10.5, atk: 2.4, def: 0.95, spd: 0.18 },
         skills: [
@@ -502,7 +502,7 @@
         ]
       },
       {
-        id: 'h_kael', name: '카엘', title: '원소 폭풍술사', role: '원거리', prefRows: [3, 4],
+        id: 'h_kael', name: '카엘', title: '원소 폭풍술사', role: '궁수', prefRows: [3, 4],
         base: { hp: 110, atk: 27, def: 8, spd: 14, crit: 15, critDmg: 170 },
         growth: { hp: 9.4, atk: 2.6, def: 0.75, spd: 0.22 },
         skills: [
@@ -513,7 +513,7 @@
         ]
       },
       {
-        id: 'h_marco', name: '마르코', title: '전선 의무병', role: '서포터', prefRows: [2, 3],
+        id: 'h_marco', name: '마르코', title: '전선 의무병', role: '마법사', prefRows: [2, 3],
         base: { hp: 128, atk: 19, def: 12, spd: 14, crit: 8, critDmg: 150 },
         growth: { hp: 11.0, atk: 1.8, def: 1.05, spd: 0.22 },
         skills: [
@@ -524,7 +524,7 @@
         ]
       },
       {
-        id: 'h_elin', name: '엘린', title: '전장 음유시인', role: '서포터', prefRows: [3, 4],
+        id: 'h_elin', name: '엘린', title: '전장 음유시인', role: '마법사', prefRows: [3, 4],
         base: { hp: 116, atk: 20, def: 10, spd: 16, crit: 10, critDmg: 155 },
         growth: { hp: 9.8, atk: 1.9, def: 0.9, spd: 0.28 },
         skills: [
@@ -535,7 +535,7 @@
         ]
       },
       {
-        id: 'h_lazar', name: '라자르', title: '심연 봉인술사', role: '서포터', prefRows: [3, 4],
+        id: 'h_lazar', name: '라자르', title: '심연 봉인술사', role: '마법사', prefRows: [3, 4],
         base: { hp: 118, atk: 22, def: 10, spd: 15, crit: 11, critDmg: 160 },
         growth: { hp: 10.0, atk: 2.1, def: 0.9, spd: 0.24 },
         skills: [
@@ -546,7 +546,7 @@
         ]
       },
       {
-        id: 'h_sera', name: '세라', title: '성광 수녀', role: '힐러', prefRows: [3, 4],
+        id: 'h_sera', name: '세라', title: '성광 수녀', role: '사제', prefRows: [3, 4],
         base: { hp: 120, atk: 21, def: 11, spd: 14, crit: 8, critDmg: 150 },
         growth: { hp: 10.2, atk: 2.0, def: 1.0, spd: 0.22 },
         skills: [
@@ -557,7 +557,7 @@
         ]
       },
       {
-        id: 'h_nina', name: '니나', title: '약초 순례수녀', role: '힐러', prefRows: [3, 4],
+        id: 'h_nina', name: '니나', title: '약초 순례수녀', role: '사제', prefRows: [3, 4],
         base: { hp: 124, atk: 20, def: 12, spd: 14, crit: 8, critDmg: 150 },
         growth: { hp: 10.6, atk: 1.9, def: 1.05, spd: 0.22 },
         skills: [
@@ -568,7 +568,7 @@
         ]
       },
       {
-        id: 'h_isolde', name: '이솔데', title: '성역 대사제', role: '힐러', prefRows: [3, 4],
+        id: 'h_isolde', name: '이솔데', title: '성역 대사제', role: '사제', prefRows: [3, 4],
         base: { hp: 118, atk: 22, def: 11, spd: 15, crit: 9, critDmg: 150 },
         growth: { hp: 10.0, atk: 2.1, def: 1.0, spd: 0.24 },
         skills: [
@@ -582,7 +582,7 @@
 
     // 앨범(16인 수집) 완료 전용 보상: 용사 에리나 (풀강 시 일반 영웅 대비 약 16% 우위)
     const ERINA_HERO = {
-      id: 'h_erina', name: '에리나', title: '아란크리드의 용사', role: '근접', prefRows: [1, 2],
+      id: 'h_erina', name: '에리나', title: '아란크리드의 용사', role: '수호자', prefRows: [1, 2],
       isChampion: true,
       base: { hp: 162, atk: 29, def: 15, spd: 15, crit: 15, critDmg: 172 },
       growth: { hp: 14.2, atk: 2.85, def: 1.35, spd: 0.25 },
@@ -916,7 +916,7 @@
     ];
 
     const ROLE_BRANCH_TREES = {
-      '탱커': {
+      '전사': {
         branchA: { name: 'A. 불굴의 성벽', nodes: [
           { id: 'a1', name: '강철 육신', maxLv: 4, desc: '최대 체력 +6% / Lv' },
           { id: 'a2', name: '성전 판금숙련', maxLv: 4, desc: '방어력 +6% / Lv' },
@@ -928,7 +928,7 @@
           { id: 'b3', name: '선봉 돌격대장', maxLv: 3, desc: '행동 속도 +1 / Lv' }
         ]}
       },
-      '근접': {
+      '수호자': {
         branchA: { name: 'A. 혈전의 검귀', nodes: [
           { id: 'a1', name: '살의 연마', maxLv: 4, desc: '공격력 +6% / Lv' },
           { id: 'a2', name: '치명적 일격', maxLv: 4, desc: '치명타 확률 +3% · 치명타 피해 +6% / Lv' },
@@ -940,7 +940,7 @@
           { id: 'b3', name: '거신 사냥꾼', maxLv: 3, desc: '정예·보스 대상 추가 피해 +6% / Lv' }
         ]}
       },
-      '원거리': {
+      '궁수': {
         branchA: { name: 'A. 정밀 저격수', nodes: [
           { id: 'a1', name: '매의 눈', maxLv: 4, desc: '치명타 확률 +3% · 공격력 +4% / Lv' },
           { id: 'a2', name: '약점 관통탄', maxLv: 4, desc: '방어 관통 +5% · 치명타 피해 +5% / Lv' },
@@ -952,7 +952,7 @@
           { id: 'b3', name: '충격탄 개조', maxLv: 3, desc: '공격 적중 시 대상 ATB -4% 추가 후퇴 / Lv' }
         ]}
       },
-      '서포터': {
+      '마법사': {
         branchA: { name: 'A. 성역의 전술관', nodes: [
           { id: 'a1', name: '지휘관의 품격', maxLv: 4, desc: '최대 체력 +5% · 방어력 +5% / Lv' },
           { id: 'a2', name: '선제 전술배치', maxLv: 4, desc: '초기 ATB 게이지 +7% / Lv' },
@@ -964,7 +964,7 @@
           { id: 'b3', name: '치유 보조술', maxLv: 3, desc: '치유 효율 +8% / Lv' }
         ]}
       },
-      '힐러': {
+      '사제': {
         branchA: { name: 'A. 성역의 구원자', nodes: [
           { id: 'a1', name: '자비로운 기도', maxLv: 4, desc: '치유 효율 +8% / Lv' },
           { id: 'a2', name: '성광의 가호', maxLv: 4, desc: '최대 체력 +6% · 방어력 +4% / Lv' },
@@ -1069,8 +1069,24 @@
         }
       });
 
-      if (!Array.isArray(merged.party) || merged.party.length !== 4) {
-        merged.party = ['h_born', 'h_garend', 'h_lina', 'h_sera'];
+      if (!Array.isArray(merged.party) || merged.party.length !== 4 || merged.party.some(hid => !ALL_HEROES_MAP[hid] || !merged.roster[hid])) {
+        const validOwned = Object.keys(merged.roster);
+        const fallback = ['h_born', 'h_garend', 'h_lina', 'h_sera'];
+        fallback.forEach(fid => {
+          if (!merged.roster[fid]) merged.roster[fid] = createHeroInstance(fid);
+        });
+        const rebuilt = [];
+        if (Array.isArray(merged.party)) {
+          merged.party.forEach(hid => {
+            if (ALL_HEROES_MAP[hid] && merged.roster[hid] && !rebuilt.includes(hid)) rebuilt.push(hid);
+          });
+        }
+        [...validOwned, ...fallback].forEach(hid => {
+          if (rebuilt.length < 4 && ALL_HEROES_MAP[hid] && merged.roster[hid] && !rebuilt.includes(hid)) {
+            rebuilt.push(hid);
+          }
+        });
+        merged.party = rebuilt.slice(0, 4);
       }
       if (!Array.isArray(merged.inventory)) merged.inventory = [];
       merged.inventory.forEach(item => {
@@ -1496,13 +1512,13 @@
 
       // 영웅 개인 HSP 전술 브랜치 보너스 합산
       const hn = inst.hspNodes || {};
-      if (tpl.role === '탱커') {
+      if (tpl.role === '전사') {
         eqHpPct += (hn.a1 || 0) * 6;
         eqDefPct += (hn.a2 || 0) * 6;
         if ((hn.b2 || 0) >= 2) bonusShieldBreak += 1;
         crit += (hn.b2 || 0) * 3;
         spd += (hn.b3 || 0) * 1;
-      } else if (tpl.role === '근접') {
+      } else if (tpl.role === '수호자') {
         eqAtkPct += (hn.a1 || 0) * 6;
         crit += (hn.a2 || 0) * 3;
         critDmg += (hn.a2 || 0) * 6;
@@ -1510,7 +1526,7 @@
         spd += (hn.b1 || 0) * 1;
         pierce += (hn.b2 || 0) * 5;
         bossDmgPct += (hn.b3 || 0) * 6;
-      } else if (tpl.role === '원거리') {
+      } else if (tpl.role === '궁수') {
         crit += (hn.a1 || 0) * 3;
         eqAtkPct += (hn.a1 || 0) * 4;
         pierce += (hn.a2 || 0) * 5;
@@ -1518,7 +1534,7 @@
         bossDmgPct += (hn.a3 || 0) * 7;
         spd += (hn.b1 || 0) * 1;
         cdReduceChance += (hn.b2 || 0) * 6;
-      } else if (tpl.role === '서포터') {
+      } else if (tpl.role === '마법사') {
         eqHpPct += (hn.a1 || 0) * 5;
         eqDefPct += (hn.a1 || 0) * 5;
         initAtb += (hn.a2 || 0) * 7;
@@ -1526,7 +1542,7 @@
         eqAtkPct += (hn.b1 || 0) * 6;
         spd += (hn.b2 || 0) * 1;
         healPct += (hn.b3 || 0) * 8;
-      } else if (tpl.role === '힐러') {
+      } else if (tpl.role === '사제') {
         healPct += (hn.a1 || 0) * 8;
         eqHpPct += (hn.a2 || 0) * 6;
         eqDefPct += (hn.a2 || 0) * 4;
@@ -1542,7 +1558,7 @@
 
       maxHp = Math.round(maxHp * (1 + (cappedHpPct + eqHpPct + erinaSynergy) / 100));
       atk = Math.round(atk * (1 + (cappedAtkPct + eqAtkPct + erinaSynergy) / 100));
-      if (tpl.role === '탱커' && (hn.b1 || 0) > 0) {
+      if (tpl.role === '전사' && (hn.b1 || 0) > 0) {
         atk += Math.round(def * (hn.b1 * 0.2));
       }
       def = Math.round(def * (1 + (cappedDefPct + eqDefPct + erinaSynergy) / 100));
@@ -1644,7 +1660,12 @@
       const cs = state.cmdSkills || {};
       const startFloorShieldPct = (cs.grd_5 || 0) * 0.05;
 
-      const allies = state.party.map((hid, idx) => {
+      const validParty = state.party.filter(hid => ALL_HEROES_MAP[hid] && state.roster[hid]);
+      if (validParty.length === 0) {
+        showToast('출격 가능한 원정대 영웅이 없습니다. 파티 편성을 확인해 주세요.', 'error');
+        return;
+      }
+      const allies = validParty.map((hid, idx) => {
         const tpl = ALL_HEROES_MAP[hid];
         const inst = state.roster[hid];
         const st = computeHeroStats(hid);
@@ -1936,7 +1957,7 @@
         return;
       }
 
-      // 힐러면 아군 체력 65% 이하 있을 때 치유 스킬 우선
+      // 사제면 아군 체력 65% 이하 있을 때 치유 스킬 우선
       const inst = state.roster[ally.heroId];
       const unlocked = [true, inst.lv >= 6, inst.lv >= 14, inst.lv >= 22];
       let chosenIdx = 0;
@@ -2161,7 +2182,7 @@
           if (sk.bleed) en.debuffs.bleed += sk.bleed;
           if (sk.breakDef) en.debuffs.defBreak = 2;
           if (sk.mark) en.debuffs.mark = 2;
-          const branchPush = ally.role === '원거리' ? ((ally.hspNodes.b3 || 0) * 4) : 0;
+          const branchPush = ally.role === '궁수' ? ((ally.hspNodes.b3 || 0) * 4) : 0;
           if (sk.atbPush || branchPush > 0) en.atb = Math.max(0, en.atb - (sk.atbPush || 0) - branchPush);
 
           triggerVfxOnCard(en.uid, isCrit ? `💥 치명 -${finalDmg}` : `-${finalDmg}`, isCrit ? 'text-amber-300 text-base' : 'text-white', true, isCrit);
@@ -2676,6 +2697,15 @@
           const tpl = ALL_HEROES_MAP[hid];
           const inst = state.roster[hid];
           const st = computeHeroStats(hid);
+          if (!tpl || !inst || !st) {
+            return `
+              <div class="gothic-card rounded-2xl p-4">
+                <div class="text-xs font-bold text-rose-300">${idx + 1}열 · 빈 슬롯</div>
+                <div class="mt-2 text-xs text-slate-400">배치된 영웅 정보가 없습니다.</div>
+                <button data-swap-slot="${idx}" class="mt-3 w-full rounded-xl border border-amber-500/40 bg-amber-500/15 py-2 text-xs font-bold text-amber-200">영웅 배치</button>
+              </div>
+            `;
+          }
           totalPartyPower += st.power;
           return `
             <div class="gothic-card rounded-2xl p-4">
@@ -3171,7 +3201,7 @@
           `;
         }).join('');
 
-        const roleTree = ROLE_BRANCH_TREES[tpl.role] || ROLE_BRANCH_TREES['근접'];
+        const roleTree = ROLE_BRANCH_TREES[tpl.role] || ROLE_BRANCH_TREES['수호자'];
         const hn = inst.hspNodes || {};
         const renderBranch = (branchObj, colorClass) => `
           <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3 space-y-2">
