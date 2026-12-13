@@ -540,15 +540,15 @@
         ]
       },
       {
-       id: 'h_marco', name: '마르코', title: '전선 단죄 처형자', role: '암살자', prefRows: [1, 2],
-  base: { hp: 126, atk: 26, def: 11, spd: 15, crit: 15, critDmg: 170 },
-  growth: { hp: 10.6, atk: 2.5, def: 0.95, spd: 0.25 },
-  skills: [
-    { name: '해부학적 급소 찌르기', sp: 0, cd: 0, type: 'single', target: 'front', mult: 1.15, pierce: 0.2, shieldDmg: 1, sfx: 'slash', desc: '방어 20% 무시 타격, 치명 시 자신 ATB +12% 및 SP +1' },
-    { name: '신경 마비 독침', sp: 1, cd: 2, type: 'single', target: 'any', mult: 1.48, breakDef: true, atbPush: 22, sfx: 'slash', desc: '전·후열 무관 암습, 방어 약화 및 대상 ATB -22% 지연' },
-    { name: '혈관 파열 일격', sp: 1, cd: 2, type: 'single', target: 'front', mult: 1.68, lifesteal: 0.3, shieldDmg: 2, sfx: 'slash', desc: '피해의 30% 생명력 흡수 및 실드 2칸 파괴' },
-    { name: '단죄의 연속 처형', sp: 2, cd: 3, type: 'single', target: 'any', mult: 2.1, pierce: 0.45, sfx: 'aoe', desc: '방어 45% 관통 초고화력 처형 (처치 시 자신 ATB +45%)' }
-  ]
+        id: 'h_marco', name: '마르코', title: '전선 의무병', role: '마법사', prefRows: [2, 3],
+        base: { hp: 128, atk: 19, def: 12, spd: 14, crit: 8, critDmg: 150 },
+        growth: { hp: 11.0, atk: 1.8, def: 1.05, spd: 0.22 },
+        skills: [
+          { name: '전술 단검 견제', sp: 0, cd: 0, type: 'single', target: 'front', mult: 1.05, shieldDmg: 1, sfx: 'slash', desc: '기본 견제 타격 및 SP +1 확보' },
+          { name: '전투 자극제 투여', sp: 1, cd: 2, type: 'buff_atk', target: 'allies', mult: 0, sfx: 'buff', desc: '아군 전체 공격력 상승 및 ATB +12% 가속' },
+          { name: '응급 지혈 처치', sp: 1, cd: 2, type: 'heal_single', target: 'allies', mult: 1.45, sfx: 'heal', desc: '가장 위급한 아군 1명 치유 및 출혈 정화' },
+          { name: '전선 총공세 지휘', sp: 2, cd: 3, type: 'buff_all_super', target: 'allies', mult: 0, sfx: 'buff', desc: '아군 전체 공·방 증폭 및 ATB +20% 돌격 지휘' }
+        ]
       },
       {
         id: 'h_elin', name: '엘린', title: '전장 음유시인', role: '마법사', prefRows: [3, 4],
@@ -562,15 +562,15 @@
         ]
       },
       {
-        id: 'h_lazar', name: '라자르', title: '심연 차원 암살자', role: '암살자', prefRows: [1, 2],
-  base: { hp: 122, atk: 25, def: 10, spd: 16, crit: 14, critDmg: 168 },
-  growth: { hp: 10.3, atk: 2.45, def: 0.9, spd: 0.27 },
-  skills: [
-    { name: '차원 단검 베기', sp: 0, cd: 0, type: 'single', target: 'any', mult: 1.12, shieldDmg: 1, atbPush: 10, sfx: 'slash', desc: '전·후열 무관 암습, 실드 1칸 파쇄 및 ATB -10%, SP +1' },
-    { name: '중력 봉인 결계', sp: 1, cd: 2, type: 'aoe', target: 'all_enemies', mult: 1.18, atbPush: 25, sfx: 'aoe', desc: '적 전체 타격 및 ATB 게이지 -25% 대폭 후퇴' },
-    { name: '결계 균열 암습', sp: 1, cd: 2, type: 'single', target: 'any', mult: 1.55, breakDef: true, mark: true, shieldDmg: 2, sfx: 'slash', desc: '실드 2칸 파쇄와 방어 약화·표식 동시 부여' },
-    { name: '심연 차원 처형진', sp: 2, cd: 3, type: 'aoe', target: 'all_enemies', mult: 1.65, pierce: 0.25, shieldDmg: 2, atbPush: 25, sfx: 'aoe', desc: '방어 25% 관통, 적 전체 실드 2칸 파괴 및 행동 봉쇄' }
-  ]
+        id: 'h_lazar', name: '라자르', title: '심연 봉인술사', role: '마법사', prefRows: [3, 4],
+        base: { hp: 118, atk: 22, def: 10, spd: 15, crit: 11, critDmg: 160 },
+        growth: { hp: 10.0, atk: 2.1, def: 0.9, spd: 0.24 },
+        skills: [
+          { name: '봉인 파동', sp: 0, cd: 0, type: 'single', target: 'any', mult: 1.08, shieldDmg: 1, sfx: 'slash', desc: '실드 1칸 파쇄 및 SP +1 획득' },
+          { name: '중력 결계', sp: 1, cd: 2, type: 'aoe', target: 'all_enemies', mult: 1.15, atbPush: 25, sfx: 'aoe', desc: '적 전체 ATB 게이지를 -25% 대폭 후퇴시킴' },
+          { name: '약화 낙인 각인', sp: 1, cd: 2, type: 'single', target: 'any', mult: 1.35, breakDef: true, mark: true, sfx: 'slash', desc: '방어 약화와 표식을 동시에 부여' },
+          { name: '심연 차원 봉인', sp: 2, cd: 3, type: 'aoe', target: 'all_enemies', mult: 1.55, shieldDmg: 2, atbPush: 25, sfx: 'aoe', desc: '적 전체 실드 2칸 파괴 및 행동 턴 봉쇄' }
+        ]
       },
       {
         id: 'h_sera', name: '세라', title: '성광 수녀', role: '사제', prefRows: [3, 4],
@@ -626,15 +626,14 @@
 
     function getRoleBadgeHtml(role) {
       const map = {
-       '수호자': { icon: '🛡️', cls: 'border border-sky-500/40 bg-sky-950/60 text-sky-300' },
-    '전사':   { icon: '⚔️', cls: 'border border-rose-500/40 bg-rose-950/60 text-rose-300' },
-    '암살자': { icon: '🗡️', cls: 'border border-violet-500/45 bg-violet-950/65 text-violet-300' },
-    '궁수':   { icon: '🏹', cls: 'border border-emerald-500/40 bg-emerald-950/60 text-emerald-300' },
-    '마법사': { icon: '🔮', cls: 'border border-purple-500/40 bg-purple-950/60 text-purple-300' },
-    '사제':   { icon: '✨', cls: 'border border-amber-500/40 bg-amber-950/60 text-amber-300' }
-  };
-  const meta = map[role] || { icon: '⚜️', cls: 'border border-slate-600 bg-slate-800 text-slate-200' };
-  return `<span class="role-badge-pill ${meta.cls}">${meta.icon} ${role || '모험가'}</span>`;
+        '수호자': { icon: '🛡️', cls: 'border border-sky-500/40 bg-sky-950/60 text-sky-300' },
+        '전사':   { icon: '⚔️', cls: 'border border-rose-500/40 bg-rose-950/60 text-rose-300' },
+        '궁수':   { icon: '🏹', cls: 'border border-emerald-500/40 bg-emerald-950/60 text-emerald-300' },
+        '마법사': { icon: '🔮', cls: 'border border-purple-500/40 bg-purple-950/60 text-purple-300' },
+        '사제':   { icon: '✨', cls: 'border border-amber-500/40 bg-amber-950/60 text-amber-300' }
+      };
+      const meta = map[role] || { icon: '⚜️', cls: 'border border-slate-600 bg-slate-800 text-slate-200' };
+      return `<span class="role-badge-pill ${meta.cls}">${meta.icon} ${role || '모험가'}</span>`;
     }
 
     /*************************************************************************
@@ -1116,7 +1115,7 @@
     ];
 
     const ROLE_BRANCH_TREES = {
-      '수호자': {
+      '전사': {
         branchA: { name: 'A. 불굴의 성벽', nodes: [
           { id: 'a1', name: '강철 육신', maxLv: 4, desc: '최대 체력 +6% / Lv' },
           { id: 'a2', name: '성전 판금숙련', maxLv: 4, desc: '방어력 +6% / Lv' },
@@ -1128,7 +1127,7 @@
           { id: 'b3', name: '선봉 돌격대장', maxLv: 3, desc: '행동 속도 +1 / Lv' }
         ]}
       },
-      '암살자': {
+      '수호자': {
         branchA: { name: 'A. 혈전의 검귀', nodes: [
           { id: 'a1', name: '살의 연마', maxLv: 4, desc: '공격력 +6% / Lv' },
           { id: 'a2', name: '치명적 일격', maxLv: 4, desc: '치명타 확률 +3% · 치명타 피해 +6% / Lv' },
@@ -1140,18 +1139,6 @@
           { id: 'b3', name: '거신 사냥꾼', maxLv: 3, desc: '정예·보스 대상 추가 피해 +6% / Lv' }
         ]}
       },
-      '전사': {
-  branchA: { name: 'A. 성전 선봉장', nodes: [
-    { id: 'a1', name: '강인한 투지', maxLv: 4, desc: '최대 체력 +5% · 방어력 +4% / Lv' },
-    { id: 'a2', name: '선혈 흡수검', maxLv: 4, desc: '피해 흡혈 +3% / Lv' },
-    { id: 'a3', name: '파쇄 일격', maxLv: 3, desc: '실드 파쇄력 +1 (Lv.2 달성 시) · 치명타 +3%/Lv' }
-  ]},
-  branchB: { name: 'B. 심연 돌파자', nodes: [
-    { id: 'b1', name: '전선 돌파력', maxLv: 4, desc: '공격력 +6% / Lv' },
-    { id: 'b2', name: '장갑 절단', maxLv: 4, desc: '방어 관통 +5% / Lv' },
-    { id: 'b3', name: '기민한 보법', maxLv: 3, desc: '행동 속도 +1 / Lv' }
-  ]}
-},
       '궁수': {
         branchA: { name: 'A. 정밀 저격수', nodes: [
           { id: 'a1', name: '매의 눈', maxLv: 4, desc: '치명타 확률 +3% · 공격력 +4% / Lv' },
@@ -1242,10 +1229,10 @@
         { id: 'awk_kael_3', name: '유성 강타', desc: '성광 유성 낙하 시 40% 확률로 스킬 쿨다운 1턴 단축' }
       ],
       h_marco: [
-       { id: 'awk_marco_1', name: '급소 연쇄', desc: '해부학적 급소 찌르기·신경 마비 독침 치명타 시 자신 ATB +15% 추가 충전' },
-  { id: 'awk_marco_2', name: '약점 해부', desc: '혈관 파열 일격 피해 +25% 및 방어약화 대상 치명타 확률 +20%' },
-  { id: 'awk_marco_3', name: '무자비한 처형인', desc: '단죄의 연속 처형 소모 SP -1 감소 및 보스·정예 대상 피해 +22%' }
-],
+        { id: 'awk_marco_1', name: '전술 자극 강화', desc: '전투 자극제 투여 시 아군 공격↑ +1턴 및 45% 확률 SP +1' },
+        { id: 'awk_marco_2', name: '긴급 소생 처치', desc: '응급 지혈 처치 치유 +25% 및 방어약화·표식 함께 정화' },
+        { id: 'awk_marco_3', name: '총공세 호령', desc: '전선 총공세 지휘 시 아군 전체 ATB +10% 추가 가속' }
+      ],
       h_elin: [
         { id: 'awk_elin_1', name: '승전의 선율', desc: '승전의 행진곡 시 아군 전체 치명타 피해 +18%(2턴)' },
         { id: 'awk_elin_2', name: '안식의 자장가', desc: '치유의 자장가 치유 +25% 및 아군 전체 ATB +12% 충전' },
@@ -1352,13 +1339,6 @@
       merged.version = 3;
       if (!merged.cmdSkills || typeof merged.cmdSkills !== 'object') merged.cmdSkills = {};
       if (!merged.roster || typeof merged.roster !== 'object') merged.roster = base.roster;
-      if (merged.erinaClaimed && !merged.roster['h_erina']) {
-  merged.roster['h_erina'] = createHeroInstance('h_erina');
-}
-if (!Array.isArray(merged.skillbooks)) merged.skillbooks = [];
-merged.skillbooks = merged.skillbooks
-  .map(sb => (typeof sb === 'string' ? sb : (sb && sb.id ? sb.id : null)))
-  .filter(id => id && SKILLBOOK_POOL.some(x => x.id === id));
 
       // 모든 보유 영웅 데이터 정규화 (★6 상한 제한 + 기질 배열 보호 + HSP 트리 호환)
       Object.keys(merged.roster).forEach(hid => {
@@ -1997,53 +1977,6 @@ merged.skillbooks = merged.skillbooks
         quirkCaps: { cappedAtkPct, cappedHpPct, cappedDefPct, cappedSpd, cappedCrit },
         power
       };
-      // 1) 직업·전투력 맞춤 자동 장착
-function scoreEquipmentForRole(item, role) {
-  const { scaledBase, scaledAffixes } = getEnhancedEquipmentStats(item);
-  const w = {
-    '수호자': { hp: 0.7, def: 3.4, dmgRed: 4.5, statusRes: 2.0, bonusShieldBreak: 18, atk: 1.2, spd: 3.5 },
-    '전사':   { atk: 3.2, hp: 0.55, def: 2.2, lifesteal: 4.0, crit: 2.5, critDmg: 1.5, pierce: 2.8, spd: 4.5 },
-    '암살자': { atk: 3.6, crit: 3.5, critDmg: 2.2, pierce: 3.5, spd: 6.5, haste: 3.0, statusAcc: 2.5 },
-    '궁수':   { atk: 3.6, crit: 3.4, critDmg: 2.1, pierce: 3.4, spd: 5.5, bossDmgPct: 3.0, haste: 2.5 },
-    '마법사': { spd: 6.5, haste: 3.8, statusAcc: 3.2, cdReduceChance: 3.5, atk: 2.6, hp: 0.45, def: 1.6 },
-    '사제':   { healPct: 4.5, spd: 6.0, haste: 3.5, hp: 0.55, def: 2.0, statusRes: 2.5, regen: 3.0 }
-  }[role] || { atk: 3.0, hp: 0.5, def: 2.0, spd: 5.0 };
-
-  let score = (item.enhance || 0) * 8 + (item.setId ? 14 : 0) + (item.relicId ? 22 : 0);
-  Object.entries(scaledBase).forEach(([k, v]) => { score += (v || 0) * (w[k] || 1.2); });
-  scaledAffixes.forEach(a => {
-    const key = a.key.replace('Pct', '');
-    const mult = a.key.endsWith('Pct') ? 3.2 : 1.0;
-    score += (a.boostedNum || 0) * (w[a.key] || w[key] || 1.5) * mult;
-  });
-  return score;
-}
-
-function autoEquipBestForHero(heroId) {
-  const tpl = ALL_HEROES_MAP[heroId];
-  const inst = state.roster[heroId];
-  if (!tpl || !inst) return;
-  let changed = 0;
-  EQUIP_SLOTS.forEach(s => {
-    const cur = inst.equip[s.key];
-    const curScore = cur ? scoreEquipmentForRole(cur, tpl.role) : -1;
-    const candidates = state.inventory
-      .filter(it => it.slot === s.key && !it.locked)
-      .map(it => ({ it, sc: scoreEquipmentForRole(it, tpl.role) }))
-      .sort((a, b) => b.sc - a.sc);
-    if (candidates.length > 0 && candidates[0].sc > curScore) {
-      const best = candidates[0].it;
-      state.inventory = state.inventory.filter(x => x.uid !== best.uid);
-      if (cur) state.inventory.unshift(cur);
-      inst.equip[s.key] = best;
-      changed++;
-    }
-  });
-  saveGame(true);
-  renderAll();
-  if (state.selectedHeroId === heroId) openHeroDetailModal(heroId);
-  showToast(changed > 0 ? `⚡ [${tpl.name}] ${tpl.role} 맞춤 장비 ${changed}부위 자동 장착!` : '이미 최적 장비가 장착되어 있습니다.', changed > 0 ? 'success' : 'info');
-}
     }
 
     /*************************************************************************
@@ -3081,19 +3014,7 @@ function autoEquipBestForHero(heroId) {
     function checkFloorClearOrWipe() {
       const c = state.combat;
       if (!c) return;
-if (c.floor > (state.clearedFloors[c.dungeonId] || 0)) {
-  state.clearedFloors[c.dungeonId] = Math.min(c.maxFloors || 100, c.floor);
-}
-if (c.floor >= (c.maxFloors || 100)) {
-  c.floor = c.maxFloors || 100;
-  state.autoBattle = false;
-  stopCombatLoop();
-  SoundEngine.setMode('lobby');
-  showToast(`👑 ${c.dungeonName} ${c.maxFloors || 100}층 최종 정복 완료!`, 'success');
-  openExpeditionSummaryModal(true, false);
-  return;
-}
-      
+
       const aliveAllies = c.allies.filter(a => a.hp > 0);
       if (aliveAllies.length === 0) {
         stopCombatLoop();
@@ -3172,12 +3093,7 @@ if (c.floor >= (c.maxFloors || 100)) {
         c.floorBanner = {
           floor: c.floor,
           summary: rewardParts.join(' · ')
-      if (c.floor >= (c.maxFloors || 100)) {
-          stopCombatLoop();
-          SoundEngine.setMode('lobby');
-          openExpeditionSummaryModal(true, false);
-          return;
-        }
+        };
         showToast(`🏆 ${c.floor}층 돌파! ${rewardParts.slice(0, 3).join(' · ')}`, 'success');
         // 다음 층 진행 (아군 체력 회복 + 지휘관 수호학 보너스 + 선봉의 결의 리셋)
         const healRatio = 0.15 + ((state.cmdSkills || {}).grd_3 || 0) * 0.06;
@@ -3195,6 +3111,7 @@ if (c.floor >= (c.maxFloors || 100)) {
         c.logs.unshift(`🚪 제 ${c.floor}층으로 진입합니다!`);
         spawnFloorEnemies(c.floor);
       }
+    }
 
     function retreatExpedition() {
       if (!state.combat) return;
@@ -3216,10 +3133,10 @@ if (c.floor >= (c.maxFloors || 100)) {
       state.gems += finalGems;
       state.shards += finalShards;
       state.runestones += finalRunes;
-     if (isVictory) {
-  c.loot.items.forEach(it => state.inventory.unshift(it));
-  c.loot.skillbooks.forEach(sb => state.skillbooks.push(typeof sb === 'string' ? sb : sb.id));
-}
+      if (isVictory) {
+        c.loot.items.forEach(it => state.inventory.unshift(it));
+        c.loot.skillbooks.forEach(sb => state.skillbooks.push(sb));
+      }
 
       // MVP 및 딜/치유 미터기 계산
       const sortedByDmg = [...c.allies].sort((a, b) => b.dmgDealt - a.dmgDealt);
